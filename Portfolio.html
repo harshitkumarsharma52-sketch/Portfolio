@@ -1,0 +1,3763 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Harshit Kumar Sharma — Full-Stack Developer (MERN Stack)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              display: ["Space Grotesk", "Inter", "sans-serif"],
+            },
+            colors: {
+              obsidian: "#07050a",
+              panel: "#110c17",
+              accent: "#c481ff",
+              violetGlow: "#7c3aed",
+              cyanGlow: "#22d3ee",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      :root {
+        --bg: #07050a;
+        --border: rgba(196, 129, 255, 0.16);
+        --accent: #c481ff;
+        --accent-2: #7c3aed;
+        --cyan: #22d3ee;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        background-color: var(--bg);
+        color: #f4f0f9;
+        font-family: "Inter", sans-serif;
+        overflow-x: hidden;
+      }
+
+      .font-display {
+        font-family: "Space Grotesk", "Inter", sans-serif;
+      }
+
+      /* Animated conic border angle property */
+      @property --border-angle {
+        syntax: "<angle>";
+        inherits: false;
+        initial-value: 0deg;
+      }
+
+      /* Scroll progress bar */
+      #scroll-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 2.5px;
+        width: 100%;
+        transform: scaleX(0);
+        transform-origin: left center;
+        z-index: 70;
+        background: linear-gradient(
+          90deg,
+          #7c3aed 0%,
+          #c481ff 48%,
+          #22d3ee 100%
+        );
+        box-shadow: 0 0 16px rgba(196, 129, 255, 0.85);
+        will-change: transform;
+      }
+
+      /* Subtle atmospheric noise grain */
+      .noise-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+        opacity: 0.028;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+
+      /* Ambient floating aura blobs */
+      .aura-purple {
+        background: radial-gradient(
+          circle,
+          rgba(124, 58, 237, 0.32) 0%,
+          rgba(196, 129, 255, 0.11) 40%,
+          transparent 72%
+        );
+        filter: blur(72px);
+        pointer-events: none;
+        animation: floatBlob 15s ease-in-out infinite alternate;
+        will-change: transform;
+      }
+      .aura-cyan {
+        background: radial-gradient(
+          circle,
+          rgba(34, 211, 238, 0.19) 0%,
+          rgba(124, 58, 237, 0.08) 45%,
+          transparent 74%
+        );
+        filter: blur(78px);
+        pointer-events: none;
+        animation: floatBlob 19s ease-in-out infinite alternate-reverse;
+        will-change: transform;
+      }
+      @keyframes floatBlob {
+        0% {
+          transform: translate(0, 0) scale(1);
+        }
+        100% {
+          transform: translate(40px, -30px) scale(1.1);
+        }
+      }
+
+      /* Refined shooting stars */
+      .meteor-layer {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 0;
+      }
+      .meteor {
+        position: absolute;
+        width: 150px;
+        height: 1.25px;
+        opacity: 0;
+        border-radius: 999px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(196, 129, 255, 0.45),
+          rgba(34, 211, 238, 0.85),
+          rgba(255, 255, 255, 0.95)
+        );
+        filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.5));
+        animation: meteorGlide linear infinite;
+      }
+      @keyframes meteorGlide {
+        0% {
+          transform: translate3d(0, 0, 0) rotate(32deg);
+          opacity: 0;
+        }
+        4% {
+          opacity: 0.72;
+        }
+        18% {
+          opacity: 0;
+        }
+        100% {
+          transform: translate3d(560px, 350px, 0) rotate(32deg);
+          opacity: 0;
+        }
+      }
+
+      /* Click spark burst */
+      .fx-spark {
+        position: fixed;
+        width: 5px;
+        height: 5px;
+        border-radius: 999px;
+        pointer-events: none;
+        z-index: 95;
+        box-shadow: 0 0 10px currentColor;
+      }
+
+      /* Glass card with cursor-tracking spotlight + luxury animated border */
+      .glass-card {
+        position: relative;
+        background: linear-gradient(
+          155deg,
+          rgba(24, 18, 34, 0.84) 0%,
+          rgba(11, 7, 17, 0.93) 100%
+        );
+        border: 1px solid rgba(196, 129, 255, 0.14);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        overflow: hidden;
+        transition:
+          transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+          border-color 0.35s ease,
+          box-shadow 0.35s ease;
+        transform-style: preserve-3d;
+      }
+      .glass-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: radial-gradient(
+          340px circle at var(--mx, 50%) var(--my, 50%),
+          rgba(196, 129, 255, 0.14),
+          rgba(34, 211, 238, 0.05) 35%,
+          transparent 62%
+        );
+        opacity: 0;
+        transition: opacity 0.35s ease;
+        pointer-events: none;
+        z-index: 0;
+      }
+      .glass-card:hover::before {
+        opacity: 1;
+      }
+      .glass-card:hover {
+        border-color: rgba(196, 129, 255, 0.38);
+        box-shadow:
+          0 28px 75px -26px rgba(124, 58, 237, 0.48),
+          0 0 0 1px rgba(34, 211, 238, 0.12);
+      }
+      .glass-card > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      /* Animated conic gradient border beam on project cards */
+      #projects-grid article::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        padding: 1.5px;
+        background: conic-gradient(
+          from var(--border-angle),
+          transparent 0deg,
+          transparent 225deg,
+          #7c3aed 270deg,
+          #c481ff 312deg,
+          #22d3ee 345deg,
+          transparent 360deg
+        );
+        -webkit-mask:
+          linear-gradient(#000 0 0) content-box,
+          linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+        opacity: 0.28;
+        transition: opacity 0.38s ease;
+        animation: spinBorder 6.5s linear infinite;
+        z-index: 2;
+      }
+      #projects-grid article:hover::after,
+      #projects-grid article:focus-visible::after {
+        opacity: 0.95;
+        animation-duration: 3.2s;
+      }
+      @keyframes spinBorder {
+        to {
+          --border-angle: 360deg;
+        }
+      }
+
+      /* Shimmer gradient text */
+      .text-gradient {
+        background: linear-gradient(
+          110deg,
+          #ffffff 0%,
+          #e9d5ff 26%,
+          #c481ff 54%,
+          #22d3ee 82%,
+          #ffffff 100%
+        );
+        background-size: 220% auto;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: shimmerText 7s linear infinite;
+      }
+      @keyframes shimmerText {
+        to {
+          background-position: 220% center;
+        }
+      }
+      .text-gradient-purple {
+        background: linear-gradient(
+          120deg,
+          #f3e8ff 0%,
+          #c481ff 48%,
+          #22d3ee 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      /* Hero kinetic letters */
+      .hero-char {
+        display: inline-block;
+        will-change: transform, opacity;
+        transition:
+          transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+          filter 0.32s ease;
+      }
+      .hero-char:hover {
+        transform: translateY(-9px) scale(1.08) rotate(-3deg);
+        filter: drop-shadow(0 0 18px rgba(196, 129, 255, 0.75));
+      }
+
+      /* Floating glass pill navbar */
+      #navbar-inner {
+        transition:
+          background-color 0.35s ease,
+          border-color 0.35s ease,
+          box-shadow 0.35s ease,
+          transform 0.35s ease;
+      }
+      #navbar.scrolled #navbar-inner {
+        background: rgba(13, 9, 19, 0.8);
+        border-color: rgba(196, 129, 255, 0.24);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        box-shadow:
+          0 14px 44px -16px rgba(0, 0, 0, 0.85),
+          0 0 28px -10px rgba(124, 58, 237, 0.38);
+      }
+
+      .nav-link {
+        position: relative;
+        letter-spacing: 0.16em;
+        transition: color 0.25s ease;
+      }
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: -5px;
+        width: 0;
+        height: 2px;
+        border-radius: 999px;
+        transform: translateX(-50%);
+        background: linear-gradient(90deg, #c481ff, #22d3ee);
+        transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .nav-link:hover::after,
+      .nav-link.active::after {
+        width: 100%;
+      }
+      .nav-link.active {
+        color: #ffffff;
+      }
+
+      /* Sliding filter indicator (Framer layoutId style) */
+      #project-filters {
+        position: relative;
+      }
+      #filter-pill {
+        position: absolute;
+        top: 6px;
+        left: 6px;
+        height: calc(100% - 12px);
+        border-radius: 9999px;
+        background: linear-gradient(
+          110deg,
+          #7c3aed 0%,
+          #9333ea 55%,
+          #0891b2 100%
+        );
+        box-shadow: 0 8px 26px -8px rgba(139, 92, 246, 0.72);
+        transition:
+          transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+          width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.2s ease;
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0;
+      }
+      #project-filters .filter-btn {
+        position: relative;
+        z-index: 1;
+      }
+
+      /* Infinite marquee */
+      .marquee-track {
+        display: flex;
+        width: max-content;
+        animation: marquee-left 34s linear infinite;
+        will-change: transform;
+      }
+      .marquee-track.reverse {
+        animation: marquee-right 40s linear infinite;
+      }
+      .marquee-wrapper:hover .marquee-track {
+        animation-play-state: paused;
+      }
+      .marquee-fade {
+        mask-image: linear-gradient(
+          90deg,
+          transparent 0%,
+          #000 10%,
+          #000 90%,
+          transparent 100%
+        );
+        -webkit-mask-image: linear-gradient(
+          90deg,
+          transparent 0%,
+          #000 10%,
+          #000 90%,
+          transparent 100%
+        );
+      }
+      @keyframes marquee-left {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+      @keyframes marquee-right {
+        0% {
+          transform: translateX(-50%);
+        }
+        100% {
+          transform: translateX(0);
+        }
+      }
+
+      /* Timeline dynamic progress spine */
+      .timeline-track {
+        background: rgba(196, 129, 255, 0.14);
+      }
+      #timeline-beam {
+        height: 100%;
+        transform: scaleY(0);
+        transform-origin: top center;
+        background: linear-gradient(
+          180deg,
+          #7c3aed 0%,
+          #c481ff 50%,
+          #22d3ee 100%
+        );
+        box-shadow: 0 0 20px rgba(196, 129, 255, 0.85);
+        will-change: transform;
+      }
+      .timeline-node {
+        transition:
+          transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+          background-color 0.4s ease,
+          box-shadow 0.4s ease;
+      }
+      .timeline-node::after {
+        content: "";
+        position: absolute;
+        inset: -6px;
+        border-radius: 9999px;
+        border: 1.5px solid rgba(34, 211, 238, 0.65);
+        opacity: 0;
+        transform: scale(0.7);
+        pointer-events: none;
+      }
+      .timeline-node.lit {
+        transform: translateX(-50%) scale(1.28);
+        box-shadow:
+          0 0 24px rgba(34, 211, 238, 0.95),
+          0 0 42px rgba(196, 129, 255, 0.6);
+      }
+      .timeline-node.lit::after {
+        animation: nodePing 1.9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      }
+      @keyframes nodePing {
+        0% {
+          opacity: 0.75;
+          transform: scale(0.7);
+        }
+        100% {
+          opacity: 0;
+          transform: scale(2.1);
+        }
+      }
+      @media (max-width: 767px) {
+        .timeline-node.lit {
+          transform: scale(1.28);
+        }
+      }
+
+      /* Grid background overlay */
+      .bg-grid {
+        background-image:
+          linear-gradient(
+            to right,
+            rgba(196, 129, 255, 0.036) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            to bottom,
+            rgba(196, 129, 255, 0.036) 1px,
+            transparent 1px
+          );
+        background-size: 64px 64px;
+        mask-image: radial-gradient(
+          ellipse 85% 75% at 50% 35%,
+          #000 35%,
+          transparent 100%
+        );
+        -webkit-mask-image: radial-gradient(
+          ellipse 85% 75% at 50% 35%,
+          #000 35%,
+          transparent 100%
+        );
+      }
+
+      /* Content stays visible if JS/CDN fails to load */
+      .hero-stagger,
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* Role animation */
+      @keyframes roleFade {
+        0% {
+          opacity: 0;
+          transform: translateY(11px) scale(0.96);
+          filter: blur(5px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+          filter: blur(0);
+        }
+      }
+      .role-animate {
+        animation: roleFade 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      /* Project card stagger entrance (removed on animationend so 3D tilt works) */
+      @keyframes cardPop {
+        0% {
+          opacity: 0;
+          transform: translateY(24px) scale(0.95);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+      .card-enter {
+        animation: cardPop 0.58s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      /* Modal transitions */
+      .modal-backdrop {
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.28s ease;
+      }
+      .modal-backdrop.open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .modal-panel {
+        transform: translateY(22px) scale(0.96);
+        opacity: 0;
+        transition:
+          transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.28s ease;
+        will-change: transform, opacity;
+      }
+      .modal-backdrop.open .modal-panel {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      .modal-panel.gsap-animating {
+        transition: none !important;
+      }
+
+      /* Floating pulse dot */
+      @keyframes softPulse {
+        0%,
+        100% {
+          box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65);
+        }
+        50% {
+          box-shadow: 0 0 0 9px rgba(52, 211, 153, 0);
+        }
+      }
+      .pulse-dot {
+        animation: softPulse 2.4s infinite;
+      }
+
+      /* Typing dots in AI drawer */
+      @keyframes typingBounce {
+        0%,
+        80%,
+        100% {
+          transform: translateY(0);
+          opacity: 0.45;
+        }
+        40% {
+          transform: translateY(-4px);
+          opacity: 1;
+        }
+      }
+      .typing-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background: #c481ff;
+        display: inline-block;
+        animation: typingBounce 1.2s infinite ease-in-out;
+      }
+      .typing-dot:nth-child(2) {
+        animation-delay: 0.15s;
+      }
+      .typing-dot:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+
+      /* Subtle floating HUD badges */
+      @keyframes hudFloat {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-8px);
+        }
+      }
+      .hud-float-a {
+        animation: hudFloat 5s ease-in-out infinite;
+      }
+      .hud-float-b {
+        animation: hudFloat 6.2s ease-in-out infinite reverse;
+      }
+
+      /* Button shimmer + tactile press */
+      .btn-primary {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(
+          110deg,
+          #7c3aed 0%,
+          #9333ea 50%,
+          #0891b2 100%
+        );
+        background-size: 200% auto;
+        transition:
+          background-position 0.45s ease,
+          transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+          box-shadow 0.3s ease;
+      }
+      .btn-primary:hover {
+        background-position: right center;
+        box-shadow: 0 14px 36px -10px rgba(139, 92, 246, 0.72);
+      }
+      .btn-primary:active {
+        transform: scale(0.97);
+      }
+
+      /* Magnetic button transition */
+      .magnetic {
+        will-change: transform;
+        transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      /* AI Drawer transition */
+      #ai-drawer {
+        transform: translateY(18px) scale(0.95);
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.24s ease;
+      }
+      #ai-drawer.open {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      /* Back to top */
+      #back-to-top {
+        opacity: 0;
+        transform: translateY(14px);
+        pointer-events: none;
+        transition:
+          opacity 0.3s ease,
+          transform 0.3s ease;
+      }
+      #back-to-top.show {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+
+      /* Custom scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #07050a;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #2d1f3d;
+        border-radius: 999px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #7c3aed;
+      }
+
+      #hero-canvas-wrap canvas {
+        display: block;
+        width: 100% !important;
+        height: 100% !important;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+        .hero-stagger,
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+        .meteor-layer {
+          display: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="bg-obsidian text-[#f4f0f9] antialiased selection:bg-purple-500/40 selection:text-white"
+  >
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress"></div>
+
+    <!-- Fixed Ambient Layers -->
+    <div class="noise-overlay" aria-hidden="true"></div>
+    <div class="fixed inset-0 bg-grid pointer-events-none z-0"></div>
+    <div class="meteor-layer" id="meteor-layer" aria-hidden="true"></div>
+    <div
+      id="aura-1"
+      class="fixed -top-44 -left-44 w-[580px] h-[580px] aura-purple rounded-full z-0"
+    ></div>
+    <div
+      id="aura-2"
+      class="fixed top-1/3 -right-52 w-[620px] h-[620px] aura-cyan rounded-full z-0"
+    ></div>
+
+    <!-- Top Floating Glass Pill Navigation -->
+    <header
+      class="fixed top-0 inset-x-0 z-40 px-4 sm:px-6 pt-3.5 sm:pt-4 pointer-events-none"
+      id="navbar"
+    >
+      <div
+        id="navbar-inner"
+        class="pointer-events-auto max-w-6xl mx-auto px-4 sm:px-6 h-16 rounded-2xl border border-transparent flex items-center justify-between"
+      >
+        <div class="flex items-center gap-3.5 min-w-0">
+          <a
+            href="#hero"
+            class="flex items-center justify-center w-9 h-9 rounded-xl bg-white/5 border border-purple-400/35 font-display font-bold text-xs tracking-wider text-white hover:border-cyan-300 hover:bg-purple-500/20 transition shrink-0"
+          >
+            HKS
+          </a>
+          <a
+            href="mailto:harshitkumarsharma52@gmail.com"
+            class="hidden md:inline-flex items-center gap-2 text-xs text-zinc-400 hover:text-purple-200 transition truncate"
+          >
+            <i
+              data-lucide="mail"
+              class="w-3.5 h-3.5 text-purple-400 shrink-0"
+            ></i>
+            <span>harshitkumarsharma52@gmail.com</span>
+          </a>
+        </div>
+
+        <!-- Desktop Nav -->
+        <nav
+          class="hidden md:flex items-center gap-7 text-[11px] font-semibold text-zinc-300"
+          id="desktop-nav"
+        >
+          <a
+            href="#about"
+            data-section="about"
+            class="nav-link hover:text-white"
+            >ABOUT</a
+          >
+          <a
+            href="#education"
+            data-section="education"
+            class="nav-link hover:text-white"
+            >JOURNEY</a
+          >
+          <a href="#work" data-section="work" class="nav-link hover:text-white"
+            >WORK</a
+          >
+          <a
+            href="#contact"
+            data-section="contact"
+            class="nav-link hover:text-white"
+            >CONTACT</a
+          >
+          <button
+            id="open-resume-btn"
+            type="button"
+            class="magnetic inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[11px] font-semibold tracking-widest uppercase border border-purple-400/45 bg-purple-500/12 text-purple-100 hover:bg-purple-500/25 hover:border-cyan-300/70 transition"
+          >
+            <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+            RESUME
+          </button>
+        </nav>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Toggle navigation menu"
+          class="md:hidden p-2 rounded-xl bg-white/5 border border-white/10 text-zinc-200 hover:border-purple-400/50 transition"
+        >
+          <i data-lucide="menu" class="w-5 h-5" id="mobile-menu-icon"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Dropdown -->
+      <div
+        id="mobile-menu"
+        class="pointer-events-auto hidden md:hidden max-w-6xl mx-auto mt-2 rounded-2xl glass-card p-5 space-y-3.5 border border-purple-400/25"
+      >
+        <a
+          href="#about"
+          class="mobile-nav-link block text-xs tracking-widest uppercase text-zinc-300 hover:text-white py-1"
+          >About</a
+        >
+        <a
+          href="#services"
+          class="mobile-nav-link block text-xs tracking-widest uppercase text-zinc-300 hover:text-white py-1"
+          >What I Do</a
+        >
+        <a
+          href="#education"
+          class="mobile-nav-link block text-xs tracking-widest uppercase text-zinc-300 hover:text-white py-1"
+          >Journey</a
+        >
+        <a
+          href="#work"
+          class="mobile-nav-link block text-xs tracking-widest uppercase text-zinc-300 hover:text-white py-1"
+          >Work</a
+        >
+        <a
+          href="#stack"
+          class="mobile-nav-link block text-xs tracking-widest uppercase text-zinc-300 hover:text-white py-1"
+          >Tech Stack</a
+        >
+        <a
+          href="#contact"
+          class="mobile-nav-link block text-xs tracking-widest uppercase text-zinc-300 hover:text-white py-1"
+          >Contact</a
+        >
+        <button
+          id="open-resume-mobile-btn"
+          type="button"
+          class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold tracking-widest uppercase border border-purple-400/40 bg-purple-500/15 text-purple-100"
+        >
+          <i data-lucide="file-text" class="w-4 h-4"></i>
+          View Resume
+        </button>
+      </div>
+    </header>
+
+    <main class="relative z-10">
+      <!-- HERO SECTION -->
+      <section
+        id="hero"
+        class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden"
+      >
+        <div
+          class="max-w-7xl mx-auto px-5 sm:px-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center"
+        >
+          <!-- Hero Text -->
+          <div
+            class="lg:col-span-7 space-y-6 text-center lg:text-left order-2 lg:order-1"
+          >
+            <div
+              class="hero-stagger inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-400/25 text-emerald-300 text-xs font-medium backdrop-blur-md"
+            >
+              <span
+                class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"
+              ></span>
+              Seeking Full-Stack Developer Internship (MERN Stack)
+            </div>
+
+            <div class="hero-stagger space-y-2">
+              <p
+                class="text-purple-300/90 text-base sm:text-lg font-medium tracking-wide"
+              >
+                Hello! I'm
+              </p>
+              <h1
+                class="font-display font-bold text-4xl sm:text-6xl xl:text-7xl leading-[1.04] tracking-tight text-gradient uppercase"
+              >
+                Harshit<br class="hidden sm:block" />
+                Kumar Sharma
+              </h1>
+            </div>
+
+            <div
+              class="hero-stagger flex flex-wrap items-center justify-center lg:justify-start gap-2.5 text-lg sm:text-2xl text-zinc-300 font-light pt-1"
+            >
+              <span>A</span>
+              <span
+                id="role-rotator"
+                class="font-display font-semibold text-white px-3.5 py-0.5 rounded-xl bg-gradient-to-r from-purple-500/20 to-cyan-500/15 border border-purple-400/35 role-animate shadow-[0_0_24px_-8px_rgba(196,129,255,0.65)]"
+              >
+                Full-Stack Developer
+              </span>
+            </div>
+
+            <p
+              class="hero-stagger max-w-xl mx-auto lg:mx-0 text-sm sm:text-base text-zinc-400 leading-relaxed"
+            >
+              BCA student graduating in 2027 from Hathras, Uttar Pradesh, India.
+              Building React.js frontends, Node.js/Express.js REST APIs on
+              MongoDB, real-time Socket.IO messaging, and Google Gemini AI
+              integrations.
+            </p>
+
+            <div
+              class="hero-stagger flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2"
+            >
+              <a
+                href="#work"
+                class="magnetic btn-primary inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-white text-sm font-semibold shadow-lg shadow-purple-900/50"
+              >
+                <span>Explore My Work</span>
+                <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+              </a>
+              <button
+                id="hero-ask-ai-btn"
+                type="button"
+                class="magnetic inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-purple-400/35 bg-white/5 hover:bg-purple-500/15 hover:border-cyan-300/60 text-purple-100 text-sm font-medium backdrop-blur-md transition"
+              >
+                <i data-lucide="sparkles" class="w-4 h-4 text-cyan-300"></i>
+                <span>Ask AI About Me</span>
+              </button>
+            </div>
+
+            <!-- Social Icon Bar -->
+            <div
+              class="hero-stagger flex items-center justify-center lg:justify-start gap-3.5 pt-4"
+            >
+              <a
+                href="https://github.com/harshitkumarsharma52-sketch"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                class="magnetic p-2.5 rounded-xl bg-white/5 border border-white/10 text-zinc-300 hover:text-white hover:border-purple-400/60 hover:bg-purple-500/15 transition"
+              >
+                <i data-lucide="github" class="w-4 h-4"></i>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/harshit-kumar-sharma-10874b3aa"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                class="magnetic p-2.5 rounded-xl bg-white/5 border border-white/10 text-zinc-300 hover:text-white hover:border-cyan-300/60 hover:bg-cyan-500/15 transition"
+              >
+                <i data-lucide="linkedin" class="w-4 h-4"></i>
+              </a>
+              <a
+                href="mailto:harshitkumarsharma52@gmail.com"
+                aria-label="Email"
+                class="magnetic p-2.5 rounded-xl bg-white/5 border border-white/10 text-zinc-300 hover:text-white hover:border-purple-400/60 hover:bg-purple-500/15 transition"
+              >
+                <i data-lucide="mail" class="w-4 h-4"></i>
+              </a>
+              <span class="h-4 w-px bg-white/15"></span>
+              <span class="text-xs text-zinc-500 flex items-center gap-1.5">
+                <i
+                  data-lucide="map-pin"
+                  class="w-3.5 h-3.5 text-purple-400"
+                ></i>
+                Hathras, UP, India
+              </span>
+            </div>
+          </div>
+
+          <!-- Signature 3D WebGL Particle Field ("HKS" -> Node Network on Scroll) -->
+          <div
+            class="lg:col-span-5 order-1 lg:order-2 flex items-center justify-center"
+          >
+            <div class="relative w-full max-w-[460px] aspect-square">
+              <div class="absolute inset-6 rounded-full aura-purple"></div>
+              <div
+                id="hero-canvas-wrap"
+                class="relative w-full h-full rounded-3xl overflow-hidden cursor-grab active:cursor-grabbing"
+                title="Move or drag to interact with HKS particle field"
+              ></div>
+              <!-- Static Fallback (no WebGL or prefers-reduced-motion) -->
+              <div
+                id="webgl-fallback"
+                class="hidden absolute inset-0 rounded-3xl glass-card flex flex-col items-center justify-center gap-4 p-6 text-center"
+              >
+                <div
+                  class="relative w-32 h-32 rounded-full bg-gradient-to-br from-violet-500/35 via-purple-500/15 to-cyan-400/25 border border-purple-300/40 flex items-center justify-center shadow-2xl shadow-purple-700/40"
+                >
+                  <span
+                    class="font-display font-bold text-4xl text-gradient tracking-wider"
+                    >HKS</span
+                  >
+                </div>
+                <p class="text-xs uppercase tracking-widest text-purple-200/80">
+                  MERN Stack · Socket.IO · Gemini AI
+                </p>
+              </div>
+              <!-- Floating HUD Badges -->
+              <div
+                class="hud-float-a hidden sm:flex items-center gap-2 absolute top-7 left-1 px-3.5 py-2 rounded-full glass-card text-[11px] font-medium text-purple-100 pointer-events-none"
+              >
+                <span
+                  class="w-2 h-2 rounded-full bg-cyan-300 shadow-[0_0_8px_rgba(34,211,238,0.9)]"
+                ></span>
+                React.js · Node.js
+              </div>
+              <div
+                class="hud-float-b hidden sm:flex items-center gap-2 absolute bottom-10 right-1 px-3.5 py-2 rounded-full glass-card text-[11px] font-medium text-purple-100 pointer-events-none"
+              >
+                <i data-lucide="zap" class="w-3.5 h-3.5 text-purple-300"></i>
+                4 Live on Render
+              </div>
+              <div
+                class="hidden sm:flex items-center gap-1.5 absolute bottom-2 left-1/2 -translate-x-1/2 text-[10px] tracking-[0.2em] uppercase text-zinc-500 pointer-events-none"
+              >
+                <i
+                  data-lucide="sparkles"
+                  class="w-3 h-3 text-purple-400/70"
+                ></i>
+                Scroll to morph network
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scroll hint -->
+        <a
+          href="#about"
+          aria-label="Scroll to About section"
+          class="hidden sm:flex flex-col items-center gap-2 absolute bottom-5 left-1/2 -translate-x-1/2 text-zinc-500 hover:text-purple-300 transition"
+        >
+          <span class="text-[10px] tracking-[0.25em] uppercase">Scroll</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 animate-bounce"></i>
+        </a>
+      </section>
+
+      <!-- ABOUT ME SECTION -->
+      <section id="about" class="py-20 sm:py-28">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 reveal">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div class="lg:col-span-4 space-y-2.5">
+              <p
+                class="text-xs font-semibold tracking-[0.24em] uppercase text-purple-400"
+              >
+                Introduction
+              </p>
+              <h2
+                class="section-heading font-display font-bold text-3xl sm:text-5xl text-white"
+              >
+                About Me
+              </h2>
+              <div
+                class="w-16 h-1 rounded-full bg-gradient-to-r from-purple-500 to-cyan-400"
+              ></div>
+            </div>
+
+            <div class="lg:col-span-8 space-y-8">
+              <p
+                class="text-base sm:text-xl text-zinc-300 leading-relaxed font-light"
+              >
+                I am a
+                <span class="text-white font-medium">MERN stack developer</span>
+                and
+                <span class="text-white font-medium">BCA student</span>
+                (graduating 2027) with
+                <span class="text-purple-300 font-medium"
+                  >5 full-stack projects</span
+                >, including
+                <span class="text-cyan-300 font-medium"
+                  >4 deployed live on Render</span
+                >. I build React.js frontends and Node.js/Express.js REST APIs
+                on MongoDB, with JWT authentication, real-time messaging (<span
+                  class="text-white font-medium"
+                  >Socket.IO</span
+                >), and
+                <span class="text-white font-medium">Google Gemini AI</span>
+                integration. I also know SQL and am currently seeking a
+                Full-Stack Developer internship.
+              </p>
+
+              <div
+                class="grid grid-cols-2 sm:grid-cols-4 gap-4"
+                id="stats-strip"
+              >
+                <div class="stat-item glass-card tilt-card rounded-2xl p-5">
+                  <div
+                    class="font-display font-bold text-3xl sm:text-4xl text-gradient count-up"
+                    data-target="5"
+                  >
+                    5
+                  </div>
+                  <div class="text-xs text-zinc-400 mt-1.5">
+                    Full-Stack Projects
+                  </div>
+                </div>
+                <div class="stat-item glass-card tilt-card rounded-2xl p-5">
+                  <div
+                    class="font-display font-bold text-3xl sm:text-4xl text-gradient count-up"
+                    data-target="4"
+                  >
+                    4
+                  </div>
+                  <div class="text-xs text-zinc-400 mt-1.5">Live on Render</div>
+                </div>
+                <div class="stat-item glass-card tilt-card rounded-2xl p-5">
+                  <div
+                    class="font-display font-bold text-3xl sm:text-4xl text-gradient count-up"
+                    data-target="2027"
+                    data-start="2020"
+                  >
+                    2027
+                  </div>
+                  <div class="text-xs text-zinc-400 mt-1.5">BCA Graduation</div>
+                </div>
+                <div class="stat-item glass-card tilt-card rounded-2xl p-5">
+                  <div
+                    class="font-display font-bold text-2xl sm:text-3xl text-gradient pt-1"
+                  >
+                    MERN
+                  </div>
+                  <div class="text-xs text-zinc-400 mt-2">
+                    + SQL &amp; Gemini AI
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WHAT I DO SECTION -->
+      <section id="services" class="py-20 sm:py-28">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 reveal">
+          <div class="text-center mb-14 space-y-2.5">
+            <p
+              class="text-xs font-semibold tracking-[0.25em] uppercase text-purple-400"
+            >
+              Capabilities
+            </p>
+            <h2
+              class="section-heading font-display font-bold text-4xl sm:text-6xl uppercase tracking-tight"
+            >
+              What <span class="text-gradient-purple">I Do</span>
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+            <!-- Card 1: Frontend -->
+            <article
+              class="service-card glass-card tilt-card rounded-3xl p-7 sm:p-9 flex flex-col justify-between gap-7"
+            >
+              <div class="space-y-4">
+                <div
+                  class="w-12 h-12 rounded-2xl bg-purple-500/15 border border-purple-400/35 flex items-center justify-center text-purple-300 shadow-[0_0_24px_-6px_rgba(196,129,255,0.65)]"
+                >
+                  <i data-lucide="layout" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <h3
+                    class="font-display font-bold text-2xl sm:text-3xl tracking-wide text-white uppercase"
+                  >
+                    Frontend
+                  </h3>
+                  <p class="text-purple-300 text-sm mt-1">
+                    Responsive UIs &amp; modern web applications
+                  </p>
+                </div>
+                <p class="text-sm sm:text-base text-zinc-400 leading-relaxed">
+                  Building clean, responsive interfaces with React.js, Vite,
+                  Next.js, and Tailwind CSS—featuring real-time chat views,
+                  streaming Markdown AI responses, dark/light themes, search,
+                  and grid/list layouts.
+                </p>
+              </div>
+              <div class="space-y-3">
+                <p
+                  class="text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-500"
+                >
+                  Skillset &amp; tools
+                </p>
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="skill-chip px-3 py-1 rounded-full text-xs bg-white/5 border border-purple-400/20 text-purple-100 hover:border-purple-300/60 transition"
+                    >React.js</span
+                  >
+                  <span
+                    class="skill-chip px-3 py-1 rounded-full text-xs bg-white/5 border border-purple-400/20 text-purple-100 hover:border-purple-300/60 transition"
+                    >Next.js</span
+                  >
+                  <span
+                    class="skill-chip px-3 py-1 rounded-full text-xs bg-white/5 border border-purple-400/20 text-purple-100 hover:border-purple-300/60 transition"
+                    >Vite</span
+                  >
+                  <span
+                    class="skill-chip px-3 py-1 rounded-full text-xs bg-white/5 border border-purple-400/20 text-purple-100 hover:border-purple-300/60 transition"
+                    >Tailwind CSS</span
+                  >
+                  <span
+                    class="skill-chip px-3 py-1 rounded-full text-xs bg-white/5 border border-purple-400/20 text-purple-100 hover:border-purple-300/60 transition"
+                    >JavaScript (ES6+)</span
+                  >
+                  <span
+                    class="skill-chip px-3 py-1 rounded-full text-xs bg-white/5 border border-purple-400/20 text-purple-100 hover:border-purple-300/60 transition"
+                    >HTML5</span
+                  >
+                  <span
+                    class="skill-chip px-3 py-1 rounded-full text-xs bg-white/5 border border-purple-400/20 text-purple-100 hover:border-purple-300/60 transition"
+                    >CSS3</span
+                  >
+                  <span
+                    class="skill-chip px-3 py-1 rounded-full text-xs bg-white/5 border border-purple-400/20 text-purple-100 hover:border-purple-300/60 transition"
+                    >Axios</span
+                  >
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 2: Backend & AI -->
+            <article
+              class="service-card glass-card tilt-card rounded-3xl p-7 sm:p-9 flex flex-col justify-between gap-7"
+            >
+              <div class="space-y-4">
+                <div
+                  class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-400/35 flex items-center justify-center text-cyan-300 shadow-[0_0_24px_-6px_rgba(34,211,238,0.65)]"
+                >
+                  <i data-lucide="server" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <h3
+                    class="font-display font-bold text-2xl sm:text-3xl tracking-wide text-white uppercase"
+                  >
+                    Backend &amp; AI
+                  </h3>
+                  <p class="text-cyan-300 text-sm mt-1">
+                    Secure APIs, real-time sockets &amp; Gemini AI
+                  </p>
+                </div>
+                <p class="text-sm sm:text-base text-zinc-400 leading-relaxed">
+                  Designing REST APIs on Node.js, Express.js, and MongoDB with
+                  JWT refresh-token rotation, email OTP verification, RBAC,
+                  Multer &amp; ImageKit file handling, Socket.IO WebSockets, and
+                  resilient Google Gemini AI integration.
+                </p>
+              </div>
+              <div class="space-y-3">
+                <p
+                  class="text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-500"
+                >
+                  Skillset &amp; tools
+                </p>
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="skill-chip px-3 py-1 rounded-full text-xs bg-white/5 border border-cyan-400/20 text-cyan-100 hover:border-cyan-300/60 transition"
+                    >Node.js</span
+                  >
+                  <span
+                    class="skill-chip px-3 py-1 rounded-full text-xs bg-white/5 border border-cyan-400/20 text-cyan-100 hover:border-cyan-300/60 transition"
+                    >Express.js</span
+                  >
+                  <span
+                    class="skill-chip px-3 py-1 rounded-full text-xs bg-white/5 border border-cyan-400/20 text-cyan-100 hover:border-cyan-300/60 transition"
+                    >REST APIs</span
+                  >
+                  <span
+                    class="skill-chip px-3 py-1 rounded-full text-xs bg-white/5 border border-cyan-400/20 text-cyan-100 hover:border-cyan-300/60 transition"
+                    >Socket.IO</span
+                  >
+                  <span
+                    class="skill-chip px-3 py-1 rounded-full text-xs bg-white/5 border border-cyan-400/20 text-cyan-100 hover:border-cyan-300/60 transition"
+                    >JWT Auth</span
+                  >
+                  <span
+                    class="skill-chip px-3 py-1 rounded-full text-xs bg-white/5 border border-cyan-400/20 text-cyan-100 hover:border-cyan-300/60 transition"
+                    >Nodemailer</span
+                  >
+                  <span
+                    class="skill-chip px-3 py-1 rounded-full text-xs bg-white/5 border border-cyan-400/20 text-cyan-100 hover:border-cyan-300/60 transition"
+                    >RBAC &amp; bcrypt</span
+                  >
+                  <span
+                    class="skill-chip px-3 py-1 rounded-full text-xs bg-white/5 border border-cyan-400/20 text-cyan-100 hover:border-cyan-300/60 transition"
+                    >Zod &amp; Multer</span
+                  >
+                  <span
+                    class="skill-chip px-3 py-1 rounded-full text-xs bg-white/5 border border-cyan-400/20 text-cyan-100 hover:border-cyan-300/60 transition"
+                    >MongoDB Atlas</span
+                  >
+                  <span
+                    class="skill-chip px-3 py-1 rounded-full text-xs bg-white/5 border border-cyan-400/20 text-cyan-100 hover:border-cyan-300/60 transition"
+                    >Mongoose &amp; SQL</span
+                  >
+                  <span
+                    class="skill-chip px-3 py-1 rounded-full text-xs bg-white/5 border border-cyan-400/20 text-cyan-100 hover:border-cyan-300/60 transition"
+                    >Google Gemini API</span
+                  >
+                  <span
+                    class="skill-chip px-3 py-1 rounded-full text-xs bg-white/5 border border-cyan-400/20 text-cyan-100 hover:border-cyan-300/60 transition"
+                    >ImageKit</span
+                  >
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CAREER & EDUCATION TIMELINE -->
+      <section id="education" class="py-20 sm:py-28">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8 reveal">
+          <div class="text-center mb-16 space-y-2.5">
+            <p
+              class="text-xs font-semibold tracking-[0.25em] uppercase text-purple-400"
+            >
+              Journey
+            </p>
+            <h2
+              class="section-heading font-display font-bold text-3xl sm:text-5xl"
+            >
+              My Education &amp;
+              <span class="text-gradient-purple">Roadmap</span>
+            </h2>
+          </div>
+
+          <div class="relative" id="timeline-container">
+            <!-- Static Track + Scroll-Drawn Glowing Beam -->
+            <div
+              class="absolute left-5 md:left-1/2 md:-translate-x-1/2 top-0 bottom-0 w-0.5 timeline-track overflow-hidden rounded-full"
+            >
+              <div id="timeline-beam" class="w-full"></div>
+            </div>
+
+            <div class="space-y-12">
+              <!-- Item 1 -->
+              <div
+                class="timeline-item relative flex flex-col md:flex-row md:items-center gap-4 md:gap-0 pl-14 md:pl-0"
+              >
+                <div class="md:w-1/2 md:pr-12 md:text-right">
+                  <span
+                    class="inline-block px-3 py-1 rounded-full text-[11px] font-bold tracking-widest uppercase bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 mb-2"
+                  >
+                    NOW · 2024 – 2027
+                  </span>
+                  <h3 class="font-display font-bold text-xl text-white">
+                    Bachelor of Computer Applications (BCA)
+                  </h3>
+                  <p class="text-sm text-purple-300 mt-0.5">
+                    Rajiv Academy for Technology and Management, Mathura
+                  </p>
+                </div>
+                <div
+                  class="timeline-node absolute left-[13px] md:left-1/2 md:-translate-x-1/2 w-4 h-4 rounded-full bg-purple-400 border-4 border-obsidian shadow-[0_0_16px_rgba(196,129,255,0.6)]"
+                ></div>
+                <div class="md:w-1/2 md:pl-12">
+                  <p
+                    class="text-sm text-zinc-400 leading-relaxed glass-card rounded-2xl p-4 sm:p-5"
+                  >
+                    Expected graduation: 2027. Building strong foundations in
+                    computer applications, SQL databases, and full-stack
+                    JavaScript engineering alongside degree coursework.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Item 2 -->
+              <div
+                class="timeline-item relative flex flex-col md:flex-row-reverse md:items-center gap-4 md:gap-0 pl-14 md:pl-0"
+              >
+                <div class="md:w-1/2 md:pl-12">
+                  <span
+                    class="inline-block px-3 py-1 rounded-full text-[11px] font-bold tracking-widest uppercase bg-purple-500/15 text-purple-300 border border-purple-400/30 mb-2"
+                  >
+                    PROJECTS · MERN STACK
+                  </span>
+                  <h3 class="font-display font-bold text-xl text-white">
+                    5 Full-Stack Projects Built &amp; Shipped
+                  </h3>
+                  <p class="text-sm text-cyan-300 mt-0.5">
+                    4 Deployed Live on Render
+                  </p>
+                </div>
+                <div
+                  class="timeline-node absolute left-[13px] md:left-1/2 md:-translate-x-1/2 w-4 h-4 rounded-full bg-cyan-400 border-4 border-obsidian shadow-[0_0_16px_rgba(34,211,238,0.6)]"
+                ></div>
+                <div class="md:w-1/2 md:pr-12 md:text-right">
+                  <p
+                    class="text-sm text-zinc-400 leading-relaxed glass-card rounded-2xl p-4 sm:p-5"
+                  >
+                    Delivered a Socket.IO real-time chat app, a Gemini-powered
+                    streaming AI chatbot (English, Hindi &amp; Hinglish), an OTP
+                    + JWT authentication API, a CRUD notes app, and an ImageKit
+                    upload app.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Item 3 -->
+              <div
+                class="timeline-item relative flex flex-col md:flex-row md:items-center gap-4 md:gap-0 pl-14 md:pl-0"
+              >
+                <div class="md:w-1/2 md:pr-12 md:text-right">
+                  <span
+                    class="inline-block px-3 py-1 rounded-full text-[11px] font-bold tracking-widest uppercase bg-violet-500/15 text-violet-300 border border-violet-400/30 mb-2"
+                  >
+                    NEXT STEP
+                  </span>
+                  <h3 class="font-display font-bold text-xl text-white">
+                    Seeking Full-Stack Developer Internship
+                  </h3>
+                  <p class="text-sm text-purple-300 mt-0.5">
+                    Hathras, UP, India · Open to Opportunities
+                  </p>
+                </div>
+                <div
+                  class="timeline-node absolute left-[13px] md:left-1/2 md:-translate-x-1/2 w-4 h-4 rounded-full bg-violet-400 border-4 border-obsidian shadow-[0_0_16px_rgba(139,92,246,0.6)]"
+                ></div>
+                <div class="md:w-1/2 md:pl-12">
+                  <p
+                    class="text-sm text-zinc-400 leading-relaxed glass-card rounded-2xl p-4 sm:p-5"
+                  >
+                    Ready to contribute React.js, Node.js, Express.js, MongoDB,
+                    SQL, authentication security, real-time WebSockets, and
+                    Gemini AI integration to a collaborative engineering team.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MY WORK / PROJECTS SECTION -->
+      <section id="work" class="py-20 sm:py-28">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 reveal">
+          <div
+            class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12"
+          >
+            <div class="space-y-2">
+              <p
+                class="text-xs font-semibold tracking-[0.25em] uppercase text-purple-400"
+              >
+                Selected Projects
+              </p>
+              <h2
+                class="section-heading font-display font-bold text-4xl sm:text-6xl text-white"
+              >
+                My <span class="text-gradient-purple">Work</span>
+              </h2>
+            </div>
+
+            <!-- Filter Tabs with Sliding Active Pill (layoutId-style) -->
+            <div
+              class="inline-flex flex-wrap gap-1.5 p-1.5 rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-md"
+              id="project-filters"
+            >
+              <span id="filter-pill" aria-hidden="true"></span>
+              <button
+                type="button"
+                data-filter="all"
+                class="filter-btn active px-4 py-2 rounded-full text-xs font-semibold tracking-wider uppercase transition text-white"
+              >
+                All (5)
+              </button>
+              <button
+                type="button"
+                data-filter="fullstack"
+                class="filter-btn px-4 py-2 rounded-full text-xs font-semibold tracking-wider uppercase transition text-zinc-300 hover:text-white"
+              >
+                Full-Stack
+              </button>
+              <button
+                type="button"
+                data-filter="ai"
+                class="filter-btn px-4 py-2 rounded-full text-xs font-semibold tracking-wider uppercase transition text-zinc-300 hover:text-white"
+              >
+                AI / LLM
+              </button>
+              <button
+                type="button"
+                data-filter="backend"
+                class="filter-btn px-4 py-2 rounded-full text-xs font-semibold tracking-wider uppercase transition text-zinc-300 hover:text-white"
+              >
+                Backend
+              </button>
+            </div>
+          </div>
+
+          <!-- Projects Grid -->
+          <div
+            id="projects-grid"
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          ></div>
+
+          <!-- GitHub CTA Card -->
+          <div
+            class="mt-10 glass-card rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4"
+          >
+            <div class="text-center sm:text-left">
+              <h3 class="font-display font-bold text-xl text-white">
+                Want to see more?
+              </h3>
+              <p class="text-sm text-zinc-400 mt-1">
+                Explore source code, commits, and repositories on my GitHub
+                profile.
+              </p>
+            </div>
+            <a
+              href="https://github.com/harshitkumarsharma52-sketch"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="magnetic inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-obsidian hover:bg-purple-200 font-semibold text-sm transition shrink-0"
+            >
+              <i data-lucide="github" class="w-4 h-4"></i>
+              <span>View GitHub Profile</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- TECH STACK MARQUEE -->
+      <section id="stack" class="py-20 sm:py-24 overflow-hidden">
+        <div
+          class="max-w-7xl mx-auto px-5 sm:px-8 mb-10 text-center space-y-2 reveal"
+        >
+          <p
+            class="text-xs font-semibold tracking-[0.25em] uppercase text-purple-400"
+          >
+            Toolbox
+          </p>
+          <h2
+            class="section-heading font-display font-bold text-3xl sm:text-5xl text-white"
+          >
+            Tech Stack
+          </h2>
+        </div>
+
+        <div class="space-y-4 marquee-wrapper marquee-fade">
+          <div class="relative flex overflow-hidden">
+            <div class="marquee-track gap-4 pr-4" id="marquee-row-1"></div>
+          </div>
+          <div class="relative flex overflow-hidden">
+            <div
+              class="marquee-track reverse gap-4 pr-4"
+              id="marquee-row-2"
+            ></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT / FOOTER -->
+      <section id="contact" class="py-20 sm:py-28 border-t border-white/10">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 reveal">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            <div class="lg:col-span-6 space-y-6">
+              <div class="space-y-2">
+                <p
+                  class="text-xs font-semibold tracking-[0.25em] uppercase text-purple-400"
+                >
+                  Get In Touch
+                </p>
+                <h2
+                  class="section-heading font-display font-bold text-4xl sm:text-5xl text-white leading-tight"
+                >
+                  Let's build something
+                  <span class="text-gradient-purple">great together</span>
+                </h2>
+              </div>
+
+              <p
+                class="text-zinc-400 text-sm sm:text-base leading-relaxed max-w-lg"
+              >
+                I'm actively looking for a Full-Stack Developer internship where
+                I can contribute to production MERN stack applications, REST
+                APIs, real-time systems, and AI features.
+              </p>
+
+              <div class="space-y-3 pt-2">
+                <div
+                  class="flex items-center justify-between gap-3 glass-card rounded-2xl px-4 py-3.5"
+                >
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div
+                      class="w-9 h-9 rounded-xl bg-purple-500/15 flex items-center justify-center text-purple-300 shrink-0"
+                    >
+                      <i data-lucide="mail" class="w-4 h-4"></i>
+                    </div>
+                    <div class="min-w-0">
+                      <div
+                        class="text-[10px] uppercase tracking-widest text-zinc-500"
+                      >
+                        Email
+                      </div>
+                      <a
+                        href="mailto:harshitkumarsharma52@gmail.com"
+                        class="text-sm text-white hover:text-purple-300 truncate block"
+                        >harshitkumarsharma52@gmail.com</a
+                      >
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    data-copy="harshitkumarsharma52@gmail.com"
+                    data-label="Email"
+                    class="copy-btn p-2 rounded-lg bg-white/5 hover:bg-purple-500/20 text-zinc-300 hover:text-white transition shrink-0"
+                    title="Copy email"
+                  >
+                    <i data-lucide="copy" class="w-4 h-4"></i>
+                  </button>
+                </div>
+
+                <div
+                  class="flex items-center justify-between gap-3 glass-card rounded-2xl px-4 py-3.5"
+                >
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div
+                      class="w-9 h-9 rounded-xl bg-cyan-500/15 flex items-center justify-center text-cyan-300 shrink-0"
+                    >
+                      <i data-lucide="phone" class="w-4 h-4"></i>
+                    </div>
+                    <div class="min-w-0">
+                      <div
+                        class="text-[10px] uppercase tracking-widest text-zinc-500"
+                      >
+                        Phone
+                      </div>
+                      <span class="text-sm text-white">+91 9557721478</span>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    data-copy="+91 9557721478"
+                    data-label="Phone number"
+                    class="copy-btn p-2 rounded-lg bg-white/5 hover:bg-purple-500/20 text-zinc-300 hover:text-white transition shrink-0"
+                    title="Copy phone"
+                  >
+                    <i data-lucide="copy" class="w-4 h-4"></i>
+                  </button>
+                </div>
+
+                <div
+                  class="flex items-center gap-3 glass-card rounded-2xl px-4 py-3.5"
+                >
+                  <div
+                    class="w-9 h-9 rounded-xl bg-violet-500/15 flex items-center justify-center text-violet-300 shrink-0"
+                  >
+                    <i data-lucide="map-pin" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <div
+                      class="text-[10px] uppercase tracking-widest text-zinc-500"
+                    >
+                      Location
+                    </div>
+                    <span class="text-sm text-white"
+                      >Hathras, Uttar Pradesh, India</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-3 pt-2">
+                <a
+                  href="https://github.com/harshitkumarsharma52-sketch"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="magnetic inline-flex items-center gap-2 px-4 py-2.5 rounded-xl glass-card text-xs font-medium text-zinc-200 hover:text-white"
+                >
+                  <i data-lucide="github" class="w-4 h-4 text-purple-300"></i>
+                  GitHub
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/harshit-kumar-sharma-10874b3aa"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="magnetic inline-flex items-center gap-2 px-4 py-2.5 rounded-xl glass-card text-xs font-medium text-zinc-200 hover:text-white"
+                >
+                  <i data-lucide="linkedin" class="w-4 h-4 text-cyan-300"></i>
+                  LinkedIn
+                </a>
+              </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="lg:col-span-6">
+              <form
+                id="contact-form"
+                class="glass-card rounded-3xl p-6 sm:p-8 space-y-5"
+              >
+                <div class="flex items-center justify-between">
+                  <h3 class="font-display font-bold text-xl text-white">
+                    Send a Quick Message
+                  </h3>
+                  <span
+                    class="px-2.5 py-1 rounded-full bg-purple-500/15 border border-purple-400/25 text-[10px] font-semibold uppercase tracking-widest text-purple-200"
+                    >Hire Me</span
+                  >
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label
+                      for="msg-name"
+                      class="block text-xs text-zinc-400 mb-1.5"
+                      >Your Name</label
+                    >
+                    <input
+                      id="msg-name"
+                      type="text"
+                      required
+                      placeholder="Alex Rivera"
+                      class="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/10 focus:border-purple-400/70 focus:outline-none text-sm text-white placeholder-zinc-600 transition"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      for="msg-email"
+                      class="block text-xs text-zinc-400 mb-1.5"
+                      >Your Email</label
+                    >
+                    <input
+                      id="msg-email"
+                      type="email"
+                      required
+                      placeholder="alex@company.com"
+                      class="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/10 focus:border-purple-400/70 focus:outline-none text-sm text-white placeholder-zinc-600 transition"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label
+                    for="msg-body"
+                    class="block text-xs text-zinc-400 mb-1.5"
+                    >Message</label
+                  >
+                  <textarea
+                    id="msg-body"
+                    rows="4"
+                    required
+                    placeholder="Hi Harshit, we'd love to discuss a Full-Stack Developer internship opportunity..."
+                    class="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/10 focus:border-purple-400/70 focus:outline-none text-sm text-white placeholder-zinc-600 transition resize-none"
+                  ></textarea>
+                </div>
+
+                <button
+                  type="submit"
+                  class="magnetic btn-primary w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-white text-sm font-semibold shadow-lg shadow-purple-900/40"
+                >
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                  <span>Draft Email &amp; Send</span>
+                </button>
+                <p class="text-[11px] text-zinc-500 text-center">
+                  Opens your default email client pre-filled to
+                  harshitkumarsharma52@gmail.com.
+                </p>
+              </form>
+            </div>
+          </div>
+
+          <!-- Bottom Footer Bar -->
+          <footer
+            class="mt-16 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500"
+          >
+            <div class="flex items-center gap-2">
+              <span class="font-display font-bold text-white"
+                >Harshit Kumar Sharma</span
+              >
+              <span>·</span>
+              <span>Full-Stack Developer (MERN Stack)</span>
+            </div>
+            <div>Designed and Developed for Harshit Kumar Sharma · 2026</div>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <!-- PROJECT DETAIL MODAL -->
+    <div
+      id="project-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      aria-labelledby="project-modal-title"
+      class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md"
+    >
+      <div
+        class="modal-panel relative w-full max-w-2xl max-h-[88vh] overflow-y-auto glass-card rounded-3xl p-6 sm:p-8 border border-purple-400/35"
+      >
+        <button
+          id="close-project-modal"
+          type="button"
+          aria-label="Close project modal"
+          class="absolute top-5 right-5 z-10 p-2 rounded-full bg-white/5 hover:bg-white/15 text-zinc-300 hover:text-white transition"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+        <div id="project-modal-content"></div>
+      </div>
+    </div>
+
+    <!-- RESUME PREVIEW MODAL -->
+    <div
+      id="resume-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      aria-labelledby="resume-modal-title"
+      class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md"
+    >
+      <div
+        class="modal-panel relative w-full max-w-3xl max-h-[90vh] overflow-y-auto glass-card rounded-3xl p-6 sm:p-9 border border-purple-400/35"
+      >
+        <button
+          id="close-resume-modal"
+          type="button"
+          aria-label="Close resume modal"
+          class="absolute top-5 right-5 z-10 p-2 rounded-full bg-white/5 hover:bg-white/15 text-zinc-300 hover:text-white transition"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+
+        <div class="space-y-6 pr-6">
+          <div class="border-b border-white/10 pb-5">
+            <h2
+              id="resume-modal-title"
+              class="font-display font-bold text-2xl sm:text-3xl text-white"
+            >
+              Harshit Kumar Sharma
+            </h2>
+            <p class="text-purple-300 font-medium text-sm mt-1">
+              Full-Stack Developer Intern (MERN Stack)
+            </p>
+            <p class="text-xs text-zinc-400 mt-2">
+              Hathras, Uttar Pradesh, India · +91 9557721478 ·
+              harshitkumarsharma52@gmail.com
+            </p>
+            <div class="flex flex-wrap items-center gap-3 mt-3">
+              <a
+                href="https://www.linkedin.com/in/harshit-kumar-sharma-10874b3aa"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-xs text-cyan-300 hover:underline"
+                >LinkedIn Profile</a
+              >
+              <a
+                href="https://github.com/harshitkumarsharma52-sketch"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-xs text-purple-300 hover:underline"
+                >GitHub Profile</a
+              >
+              <a
+                href="resume.pdf"
+                download
+                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-purple-500/20 hover:bg-purple-500/35 border border-purple-400/40 text-purple-100 transition"
+              >
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                Download resume
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <h3
+              class="text-xs font-bold tracking-[0.2em] uppercase text-purple-400 mb-2"
+            >
+              Summary
+            </h3>
+            <p class="text-sm text-zinc-300 leading-relaxed">
+              MERN stack developer and BCA student (graduating 2027) with 5
+              full-stack projects, 4 deployed live on Render. Builds React.js
+              frontends and Node.js/Express.js REST APIs on MongoDB, with JWT
+              authentication, real-time messaging (Socket.IO) and Google Gemini
+              AI integration. Knows SQL. Seeking a Full-Stack Developer
+              internship.
+            </p>
+          </div>
+
+          <div>
+            <h3
+              class="text-xs font-bold tracking-[0.2em] uppercase text-purple-400 mb-2"
+            >
+              Technical Skills
+            </h3>
+            <div class="space-y-1.5 text-sm text-zinc-300">
+              <p>
+                <span class="text-white font-semibold">Languages:</span>
+                JavaScript (ES6+), SQL, HTML5, CSS3
+              </p>
+              <p>
+                <span class="text-white font-semibold">Frontend:</span>
+                React.js, Next.js, Vite, Tailwind CSS
+              </p>
+              <p>
+                <span class="text-white font-semibold">Backend:</span> Node.js,
+                Express.js, REST APIs, Socket.IO (WebSockets), JWT
+                Authentication, OTP Email Verification (Nodemailer), RBAC,
+                bcrypt, Multer, Zod
+              </p>
+              <p>
+                <span class="text-white font-semibold">Database:</span> SQL,
+                MongoDB, MongoDB Atlas, Mongoose
+              </p>
+              <p>
+                <span class="text-white font-semibold">Tools:</span> Git,
+                GitHub, Postman, Render, Vercel, ImageKit, Google Gemini API
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <h3
+              class="text-xs font-bold tracking-[0.2em] uppercase text-purple-400 mb-3"
+            >
+              Projects
+            </h3>
+            <div class="space-y-4" id="resume-projects-list"></div>
+          </div>
+
+          <div class="border-t border-white/10 pt-4">
+            <h3
+              class="text-xs font-bold tracking-[0.2em] uppercase text-purple-400 mb-1.5"
+            >
+              Education
+            </h3>
+            <p class="text-sm text-white font-semibold">
+              Bachelor of Computer Applications (BCA) | 2024 – 2027
+            </p>
+            <p class="text-sm text-zinc-400">
+              Rajiv Academy for Technology and Management, Mathura | Expected
+              graduation: 2027
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Back to top button -->
+    <button
+      id="back-to-top"
+      type="button"
+      aria-label="Back to top"
+      class="fixed bottom-5 left-5 z-40 p-3 rounded-full glass-card border border-purple-400/35 text-purple-200 hover:text-white hover:border-cyan-300 transition shadow-xl"
+    >
+      <i data-lucide="arrow-up" class="w-4 h-4"></i>
+    </button>
+
+    <!-- FLOATING AI ASSISTANT WIDGET -->
+    <button
+      id="ai-fab"
+      type="button"
+      aria-label="Open AI assistant"
+      class="magnetic btn-primary fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-5 py-3.5 rounded-full text-white text-xs sm:text-sm font-semibold shadow-2xl shadow-purple-900/60 border border-purple-300/30"
+    >
+      <i data-lucide="sparkles" class="w-4 h-4"></i>
+      <span>Ask AI</span>
+    </button>
+
+    <div
+      id="ai-drawer"
+      class="fixed bottom-20 right-5 z-50 w-[calc(100vw-2.5rem)] max-w-sm rounded-3xl glass-card border border-purple-400/35 shadow-2xl overflow-hidden flex flex-col max-h-[70vh]"
+    >
+      <div
+        class="px-5 py-4 bg-purple-950/60 border-b border-white/10 flex items-center justify-between"
+      >
+        <div class="flex items-center gap-2.5">
+          <div
+            class="w-8 h-8 rounded-xl bg-gradient-to-br from-violet-500 to-cyan-400 flex items-center justify-center text-obsidian shadow-lg"
+          >
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <div class="text-sm font-semibold text-white">
+              Harshit's Assistant
+            </div>
+            <div class="text-[10px] text-emerald-300 flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              Resume-grounded Q&amp;A
+            </div>
+          </div>
+        </div>
+        <button
+          id="close-ai-drawer"
+          type="button"
+          aria-label="Close assistant"
+          class="p-1.5 rounded-lg hover:bg-white/10 text-zinc-400 hover:text-white transition"
+        >
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div
+        id="ai-messages"
+        class="p-4 space-y-3 overflow-y-auto flex-1 text-xs sm:text-sm"
+      >
+        <div
+          class="p-3 rounded-2xl rounded-tl-sm bg-white/5 border border-white/10 text-zinc-200 leading-relaxed"
+        >
+          Hi! Ask me anything about Harshit's MERN stack skills, his 5
+          full-stack projects, education, or how to contact him for an
+          internship.
+        </div>
+      </div>
+
+      <div
+        class="px-3 py-2 flex flex-wrap gap-1.5 border-t border-white/5 bg-black/20"
+      >
+        <button
+          type="button"
+          class="ai-chip text-[11px] px-2.5 py-1 rounded-full bg-purple-500/15 border border-purple-400/25 text-purple-200 hover:bg-purple-500/30 transition"
+        >
+          Skills
+        </button>
+        <button
+          type="button"
+          class="ai-chip text-[11px] px-2.5 py-1 rounded-full bg-purple-500/15 border border-purple-400/25 text-purple-200 hover:bg-purple-500/30 transition"
+        >
+          Chat AI project
+        </button>
+        <button
+          type="button"
+          class="ai-chip text-[11px] px-2.5 py-1 rounded-full bg-purple-500/15 border border-purple-400/25 text-purple-200 hover:bg-purple-500/30 transition"
+        >
+          Education
+        </button>
+        <button
+          type="button"
+          class="ai-chip text-[11px] px-2.5 py-1 rounded-full bg-purple-500/15 border border-purple-400/25 text-purple-200 hover:bg-purple-500/30 transition"
+        >
+          Contact
+        </button>
+      </div>
+
+      <form
+        id="ai-form"
+        class="p-3 border-t border-white/10 flex items-center gap-2 bg-black/30"
+      >
+        <input
+          id="ai-input"
+          type="text"
+          placeholder="Ask about skills, projects..."
+          class="flex-1 px-3 py-2 rounded-xl bg-white/5 border border-white/10 focus:border-purple-400/60 focus:outline-none text-xs sm:text-sm text-white placeholder-zinc-500"
+        />
+        <button
+          type="submit"
+          aria-label="Send question"
+          class="p-2 rounded-xl bg-purple-500 hover:bg-purple-400 text-white transition"
+        >
+          <i data-lucide="send" class="w-4 h-4"></i>
+        </button>
+      </form>
+    </div>
+
+    <!-- Toast notification -->
+    <div
+      id="toast"
+      class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden items-center gap-2 px-4 py-2.5 rounded-full bg-zinc-900 border border-purple-400/40 text-xs font-medium text-white shadow-2xl"
+    >
+      <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+      <span id="toast-text">Copied!</span>
+    </div>
+
+    <script>
+      // Verified Project Data (from Harshit_Kumar_Sharma_Resume.pdf)
+      const PROJECTS = [
+        {
+          id: "chat-app",
+          num: "01",
+          title: "Real-Time Chat Application",
+          category: "Full-Stack / Socket.IO",
+          groups: ["fullstack"],
+          tech: [
+            "React.js (Vite)",
+            "Tailwind CSS",
+            "Node.js",
+            "Express.js",
+            "Socket.IO",
+            "MongoDB Atlas",
+          ],
+          liveUrl: "https://whatsup-application-1-frontend.onrender.com/",
+          githubUrl:
+            "https://github.com/harshitkumarsharma52-sketch/Whatsup-Application",
+          deployed: "Live on Render",
+          accent: "from-violet-600/35 via-purple-600/15 to-cyan-500/25",
+          icon: "message-square",
+          bullets: [
+            "Built real-time one-to-one and group chat with Socket.IO, typing indicators and read receipts.",
+            "Implemented JWT auth with refresh token rotation and reuse detection, bcrypt and 5-attempt login lockout.",
+            "Developed message reply, edit, delete (for me / everyone), reactions, user search, block/unblock and pagination.",
+            "Added image, video, audio and PDF sharing via ImageKit with magic-byte file validation; deployed on Render.",
+          ],
+        },
+        {
+          id: "chat-ai",
+          num: "02",
+          title: "Chat AI (Gemini-Powered Chatbot)",
+          category: "AI / LLM",
+          groups: ["ai", "fullstack"],
+          tech: [
+            "React.js (Vite)",
+            "Node.js",
+            "Express.js",
+            "MongoDB",
+            "Google Gemini API",
+          ],
+          liveUrl: "https://chat-bot-frontend-l1n3.onrender.com/",
+          githubUrl: "https://github.com/harshitkumarsharma52-sketch/Chat_Bot",
+          deployed: "Live on Render",
+          accent: "from-cyan-500/35 via-indigo-600/20 to-purple-500/25",
+          icon: "bot",
+          bullets: [
+            "Built a ChatGPT-style chatbot with streaming Gemini replies, multi-turn memory, saved chat history (rename/delete) and Markdown with syntax-highlighted code blocks.",
+            "Replies in English, Hindi or Hinglish to match the user; added fallback across multiple Gemini models with auto-retry on 503/429 errors.",
+            "Built email OTP signup verification (Nodemailer) with JWT access/refresh tokens and per-device sessions.",
+            "Secured the API with Helmet, rate limiting, CORS allow-list, CSRF checks, Zod validation and NoSQL-injection sanitization; deployed on Render.",
+          ],
+        },
+        {
+          id: "auth-api",
+          num: "03",
+          title: "Authentication & User Management API",
+          category: "Backend / Security",
+          groups: ["backend"],
+          tech: [
+            "Node.js",
+            "Express.js",
+            "MongoDB",
+            "JWT",
+            "bcrypt",
+            "Nodemailer",
+          ],
+          liveUrl: "",
+          githubUrl:
+            "https://github.com/harshitkumarsharma52-sketch/Authentication-Backend",
+          deployed: "REST API Repo",
+          accent: "from-fuchsia-600/30 via-purple-600/15 to-slate-800/35",
+          icon: "shield-check",
+          bullets: [
+            "Built email OTP verification (bcrypt-hashed OTPs, 5-minute expiry) with bcrypt password hashing.",
+            "Implemented JWT access/refresh tokens in HTTP-only cookies with token rotation and session revocation.",
+          ],
+        },
+        {
+          id: "notes-app",
+          num: "04",
+          title: "Notes App",
+          category: "Full-Stack / CRUD",
+          groups: ["fullstack"],
+          tech: [
+            "React.js (Vite)",
+            "Axios",
+            "Node.js",
+            "Express.js",
+            "MongoDB",
+            "Mongoose",
+          ],
+          liveUrl: "https://note-application-frontend-2iqb.onrender.com/",
+          githubUrl:
+            "https://github.com/harshitkumarsharma52-sketch/Note-application",
+          deployed: "Live on Render",
+          accent: "from-amber-500/25 via-purple-600/20 to-violet-600/20",
+          icon: "sticky-note",
+          bullets: [
+            "Built a CRUD REST API (Mongoose) and React UI with search, grid/list view and dark/light theme; tested in Postman, deployed on Render.",
+          ],
+        },
+        {
+          id: "image-upload",
+          num: "05",
+          title: "Image Upload App",
+          category: "Full-Stack / Storage",
+          groups: ["fullstack"],
+          tech: [
+            "React.js (Vite)",
+            "Node.js",
+            "Express.js",
+            "Multer",
+            "ImageKit",
+            "MongoDB",
+          ],
+          liveUrl: "https://image-upload-1-frontend.onrender.com/",
+          githubUrl:
+            "https://github.com/harshitkumarsharma52-sketch/image-upload",
+          deployed: "Live on Render",
+          accent: "from-emerald-500/25 via-cyan-600/20 to-purple-600/20",
+          icon: "image",
+          bullets: [
+            "Built image posts with captions: Multer validation (file type, 10 MB limit), ImageKit storage, MongoDB data; deleting a post removes its image.",
+          ],
+        },
+      ];
+
+      const STACK_ROW_1 = [
+        "JavaScript (ES6+)",
+        "SQL",
+        "HTML5",
+        "CSS3",
+        "React.js",
+        "Next.js",
+        "Vite",
+        "Tailwind CSS",
+        "Axios",
+        "Node.js",
+        "Express.js",
+      ];
+      const STACK_ROW_2 = [
+        "REST APIs",
+        "Socket.IO",
+        "JWT Authentication",
+        "Nodemailer",
+        "RBAC",
+        "bcrypt",
+        "Multer",
+        "Zod",
+        "MongoDB",
+        "MongoDB Atlas",
+        "Mongoose",
+        "Git",
+        "GitHub",
+        "Postman",
+        "Render",
+        "Vercel",
+        "ImageKit",
+        "Google Gemini API",
+      ];
+
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      const isFinePointer = window.matchMedia(
+        "(hover: hover) and (pointer: fine)",
+      ).matches;
+      const hasGSAP = () => typeof window.gsap !== "undefined";
+
+      // Toast helper
+      let toastTimer = null;
+      function showToast(message) {
+        const toast = document.getElementById("toast");
+        document.getElementById("toast-text").textContent = message;
+        toast.classList.remove("hidden");
+        toast.classList.add("flex");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add("hidden");
+          toast.classList.remove("flex");
+        }, 2600);
+      }
+
+      // Clipboard helper with execCommand fallback
+      function copyText(value, label) {
+        const fallbackCopy = () => {
+          const ta = document.createElement("textarea");
+          ta.value = value;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand("copy");
+            showToast(label + " copied!");
+          } catch (err) {
+            showToast("Could not copy automatically");
+          }
+          document.body.removeChild(ta);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard
+            .writeText(value)
+            .then(() => showToast(label + " copied!"))
+            .catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+      }
+
+      // Atmospheric shooting stars + subtle click spark burst
+      function initAtmosphereFX() {
+        if (prefersReducedMotion) return;
+
+        const meteorLayer = document.getElementById("meteor-layer");
+        if (meteorLayer) {
+          const count = window.innerWidth < 768 ? 3 : 6;
+          for (let i = 0; i < count; i++) {
+            const m = document.createElement("span");
+            m.className = "meteor";
+            m.style.left = `${(Math.random() * 82).toFixed(1)}%`;
+            m.style.top = `${(Math.random() * 58).toFixed(1)}%`;
+            m.style.animationDuration = `${(6.5 + Math.random() * 6).toFixed(2)}s`;
+            m.style.animationDelay = `${(i * 1.9 + Math.random() * 1.2).toFixed(2)}s`;
+            meteorLayer.appendChild(m);
+          }
+        }
+
+        // Crisp spark burst on pointer click (skip inputs/textareas)
+        document.addEventListener(
+          "click",
+          (e) => {
+            if (!e.clientX && !e.clientY) return;
+            if (e.target.closest("input, textarea, select")) return;
+            const sparks = 10;
+            for (let i = 0; i < sparks; i++) {
+              const p = document.createElement("span");
+              p.className = "fx-spark";
+              const col = i % 2 === 0 ? "#22d3ee" : "#c481ff";
+              p.style.left = `${e.clientX}px`;
+              p.style.top = `${e.clientY}px`;
+              p.style.background = col;
+              p.style.color = col;
+              document.body.appendChild(p);
+              const angle =
+                (i / sparks) * Math.PI * 2 + (Math.random() - 0.5) * 0.25;
+              const dist = 28 + Math.random() * 34;
+              p.animate(
+                [
+                  {
+                    transform: "translate(-50%, -50%) scale(1)",
+                    opacity: 0.95,
+                  },
+                  {
+                    transform: `translate(calc(-50% + ${Math.cos(angle) * dist}px), calc(-50% + ${Math.sin(angle) * dist}px)) scale(0)`,
+                    opacity: 0,
+                  },
+                ],
+                {
+                  duration: 540,
+                  easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+                },
+              ).onfinish = () => p.remove();
+            }
+          },
+          true,
+        );
+      }
+
+      // Kinetic hero H1 character split (unified with GSAP entrance, preserves text-gradient)
+      function initKineticHeroTitle() {
+        if (prefersReducedMotion) return;
+        const h1 = document.querySelector("#hero h1");
+        if (!h1) return;
+        const fullText = h1.textContent.replace(/\s+/g, " ").trim();
+        h1.setAttribute("aria-label", fullText);
+
+        let charIndex = 0;
+        const nodes = Array.from(h1.childNodes);
+        nodes.forEach((node) => {
+          if (node.nodeType !== 3) return;
+          const frag = document.createDocumentFragment();
+          node.textContent.split(/(\s+)/).forEach((part) => {
+            if (!part) return;
+            if (!part.trim()) {
+              frag.appendChild(document.createTextNode(" "));
+              return;
+            }
+            const wordSpan = document.createElement("span");
+            wordSpan.style.cssText = "display:inline-block;white-space:nowrap;";
+            wordSpan.setAttribute("aria-hidden", "true");
+            Array.from(part).forEach((ch) => {
+              const c = document.createElement("span");
+              c.textContent = ch;
+              c.className = "hero-char text-gradient";
+              c.style.animationDelay = `${-charIndex * 0.24}s`;
+              wordSpan.appendChild(c);
+              charIndex++;
+            });
+            frag.appendChild(wordSpan);
+          });
+          node.replaceWith(frag);
+        });
+        h1.classList.remove("text-gradient");
+      }
+
+      // Sliding active pill on project filters (Framer layoutId feel)
+      function moveFilterPill(activeBtn, instant = false) {
+        const container = document.getElementById("project-filters");
+        const pill = document.getElementById("filter-pill");
+        if (!container || !pill || !activeBtn) return;
+        const cRect = container.getBoundingClientRect();
+        const bRect = activeBtn.getBoundingClientRect();
+        if (instant) {
+          const prev = pill.style.transition;
+          pill.style.transition = "none";
+          pill.style.width = `${bRect.width}px`;
+          pill.style.transform = `translateX(${bRect.left - cRect.left - 6}px)`;
+          pill.style.opacity = "1";
+          void pill.offsetWidth;
+          pill.style.transition = prev;
+        } else {
+          pill.style.width = `${bRect.width}px`;
+          pill.style.transform = `translateX(${bRect.left - cRect.left - 6}px)`;
+          pill.style.opacity = "1";
+        }
+      }
+
+      // Attach cursor-tracking spotlight + subtle 3D tilt to cards
+      function bindCardEffects(root = document) {
+        root.querySelectorAll(".glass-card").forEach((card) => {
+          if (card.dataset.fxBound) return;
+          card.dataset.fxBound = "1";
+          if (!isFinePointer || prefersReducedMotion) return;
+
+          card.addEventListener("pointermove", (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            card.style.setProperty("--mx", x + "px");
+            card.style.setProperty("--my", y + "px");
+
+            if (card.classList.contains("tilt-card")) {
+              const rx = (y / rect.height - 0.5) * -8;
+              const ry = (x / rect.width - 0.5) * 8;
+              card.style.transform = `perspective(950px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-5px)`;
+            }
+          });
+
+          card.addEventListener("pointerleave", () => {
+            if (card.classList.contains("tilt-card")) {
+              card.style.transform = "";
+            }
+          });
+        });
+      }
+
+      // Magnetic buttons
+      function bindMagnetic() {
+        if (!isFinePointer || prefersReducedMotion) return;
+        document.querySelectorAll(".magnetic").forEach((el) => {
+          el.addEventListener("pointermove", (e) => {
+            const r = el.getBoundingClientRect();
+            const dx = (e.clientX - (r.left + r.width / 2)) * 0.2;
+            const dy = (e.clientY - (r.top + r.height / 2)) * 0.24;
+            el.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+          });
+          el.addEventListener("pointerleave", () => {
+            el.style.transform = "";
+          });
+        });
+      }
+
+      // Render projects with stagger animation & keyboard support
+      let activeFilter = "all";
+      function renderProjects() {
+        const grid = document.getElementById("projects-grid");
+        const filtered =
+          activeFilter === "all"
+            ? PROJECTS
+            : PROJECTS.filter((p) => p.groups.includes(activeFilter));
+
+        grid.innerHTML = filtered
+          .map(
+            (p, idx) => `
+        <article class="glass-card tilt-card card-enter rounded-3xl p-6 flex flex-col justify-between gap-5 group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/80" style="animation-delay:${idx * 70}ms" data-project-id="${p.id}" tabindex="0" role="button" aria-label="View details for ${p.title}">
+          <div class="space-y-4">
+            <div class="relative rounded-2xl p-5 bg-gradient-to-br ${p.accent} border border-white/10 flex items-center justify-between overflow-hidden">
+              <div class="space-y-1">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-rose-400/70"></span>
+                  <span class="w-2 h-2 rounded-full bg-amber-400/70"></span>
+                  <span class="w-2 h-2 rounded-full bg-emerald-400/70"></span>
+                </div>
+                <span class="font-display font-bold text-4xl text-white/30 group-hover:text-white/60 transition block">${p.num}</span>
+              </div>
+              <div class="w-12 h-12 rounded-2xl bg-black/35 border border-white/15 flex items-center justify-center text-white group-hover:scale-110 transition duration-300">
+                <i data-lucide="${p.icon}" class="w-6 h-6"></i>
+              </div>
+              <span class="absolute bottom-2.5 right-3 inline-flex items-center gap-1.5 text-[10px] font-semibold tracking-widest uppercase px-2.5 py-0.5 rounded-full bg-black/45 border border-white/10 text-purple-100">
+                ${p.liveUrl ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>' : ""}
+                ${p.deployed}
+              </span>
+            </div>
+
+            <div>
+              <div class="text-[11px] font-semibold tracking-[0.18em] uppercase text-purple-300">${p.category}</div>
+              <h3 class="font-display font-bold text-xl text-white mt-1 group-hover:text-purple-200 transition">${p.title}</h3>
+              <p class="text-sm text-zinc-400 mt-2 line-clamp-2 leading-relaxed">${p.bullets[0]}</p>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5">
+              ${p.tech
+                .slice(0, 4)
+                .map(
+                  (t) =>
+                    `<span class="px-2.5 py-1 rounded-full text-[11px] bg-white/5 border border-white/10 text-zinc-300">${t}</span>`,
+                )
+                .join("")}
+              ${p.tech.length > 4 ? `<span class="px-2.5 py-1 rounded-full text-[11px] bg-purple-500/15 border border-purple-400/25 text-purple-200">+${p.tech.length - 4}</span>` : ""}
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-3 border-t border-white/10">
+            <div class="flex items-center gap-2">
+              ${p.liveUrl ? `<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="project-ext inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-purple-500/20 hover:bg-purple-500/35 border border-purple-400/40 text-xs font-medium text-purple-100 transition"><i data-lucide="external-link" class="w-3.5 h-3.5"></i>Live</a>` : ""}
+              <a href="${p.githubUrl}" target="_blank" rel="noopener noreferrer" class="project-ext inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 text-xs font-medium text-zinc-200 transition"><i data-lucide="github" class="w-3.5 h-3.5"></i>GitHub</a>
+            </div>
+            <span class="inline-flex items-center gap-1 text-xs font-medium text-cyan-300 group-hover:translate-x-1 transition">
+              Details <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </span>
+          </div>
+        </article>
+      `,
+          )
+          .join("");
+
+        if (window.lucide) lucide.createIcons();
+        bindCardEffects(grid);
+
+        grid.querySelectorAll("article[data-project-id]").forEach((card) => {
+          card.addEventListener(
+            "animationend",
+            () => {
+              card.classList.remove("card-enter");
+              card.style.animationDelay = "";
+            },
+            { once: true },
+          );
+
+          card.addEventListener("click", (e) => {
+            if (e.target.closest(".project-ext")) return;
+            const proj = PROJECTS.find((x) => x.id === card.dataset.projectId);
+            if (proj) openProjectModal(proj, card);
+          });
+
+          card.addEventListener("keydown", (e) => {
+            if (e.target !== card) return;
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              const proj = PROJECTS.find(
+                (x) => x.id === card.dataset.projectId,
+              );
+              if (proj) openProjectModal(proj, card);
+            }
+          });
+        });
+      }
+
+      // Modal focus management (trap Tab + restore focus on close) + shared-element expansion
+      const FOCUSABLE_SELECTOR =
+        'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+      let lastFocusedBeforeModal = null;
+      let lastProjectCardEl = null;
+
+      function getOpenModal() {
+        return document.querySelector(".modal-backdrop.open");
+      }
+
+      function computeFlipDelta(fromRect, toRect) {
+        const dx =
+          fromRect.left + fromRect.width / 2 - (toRect.left + toRect.width / 2);
+        const dy =
+          fromRect.top + fromRect.height / 2 - (toRect.top + toRect.height / 2);
+        const scaleX = Math.max(
+          0.2,
+          Math.min(1, fromRect.width / Math.max(1, toRect.width)),
+        );
+        const scaleY = Math.max(
+          0.2,
+          Math.min(1, fromRect.height / Math.max(1, toRect.height)),
+        );
+        return { dx, dy, scaleX, scaleY };
+      }
+
+      function openModalEl(modal, triggerEl, initialFocusEl, expandFromEl) {
+        if (!modal) return;
+        lastFocusedBeforeModal = triggerEl || document.activeElement;
+        const panel = modal.querySelector(".modal-panel");
+
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+
+        if (expandFromEl && panel && hasGSAP() && !prefersReducedMotion) {
+          const fromRect = expandFromEl.getBoundingClientRect();
+          gsap.killTweensOf([modal, panel]);
+          panel.classList.add("gsap-animating");
+          gsap.set(panel, { clearProps: "transform,opacity" });
+          const toRect = panel.getBoundingClientRect();
+          const { dx, dy, scaleX, scaleY } = computeFlipDelta(fromRect, toRect);
+
+          gsap.fromTo(
+            modal,
+            { opacity: 0 },
+            { opacity: 1, duration: 0.28, ease: "power2.out" },
+          );
+          gsap.fromTo(
+            panel,
+            { x: dx, y: dy, scaleX, scaleY, opacity: 0.45 },
+            {
+              x: 0,
+              y: 0,
+              scaleX: 1,
+              scaleY: 1,
+              opacity: 1,
+              duration: 0.48,
+              ease: "power3.out",
+              onComplete: () => {
+                panel.classList.remove("gsap-animating");
+                gsap.set(panel, { clearProps: "transform,opacity" });
+              },
+            },
+          );
+        }
+
+        const target =
+          initialFocusEl || modal.querySelector(FOCUSABLE_SELECTOR);
+        if (target) setTimeout(() => target.focus(), 40);
+      }
+
+      function closeModalEl(modal, collapseToEl) {
+        if (!modal || !modal.classList.contains("open")) return;
+        const panel = modal.querySelector(".modal-panel");
+
+        const finish = () => {
+          modal.classList.remove("open");
+          modal.setAttribute("aria-hidden", "true");
+          if (panel) {
+            panel.classList.remove("gsap-animating");
+            if (hasGSAP())
+              gsap.set([modal, panel], { clearProps: "transform,opacity" });
+          }
+          if (!getOpenModal()) document.body.style.overflow = "";
+          if (
+            lastFocusedBeforeModal &&
+            document.contains(lastFocusedBeforeModal) &&
+            typeof lastFocusedBeforeModal.focus === "function"
+          ) {
+            lastFocusedBeforeModal.focus();
+          }
+          lastFocusedBeforeModal = null;
+        };
+
+        if (
+          collapseToEl &&
+          document.contains(collapseToEl) &&
+          panel &&
+          hasGSAP() &&
+          !prefersReducedMotion
+        ) {
+          const fromRect = panel.getBoundingClientRect();
+          const toRect = collapseToEl.getBoundingClientRect();
+          const { dx, dy, scaleX, scaleY } = computeFlipDelta(toRect, fromRect);
+          panel.classList.add("gsap-animating");
+          gsap.killTweensOf([modal, panel]);
+          gsap.to(modal, { opacity: 0, duration: 0.25, ease: "power2.in" });
+          gsap.to(panel, {
+            x: dx,
+            y: dy,
+            scaleX,
+            scaleY,
+            opacity: 0,
+            duration: 0.3,
+            ease: "power3.in",
+            onComplete: finish,
+          });
+        } else {
+          finish();
+        }
+      }
+
+      function trapModalFocus(e) {
+        const modal = getOpenModal();
+        if (!modal || e.key !== "Tab") return;
+        const focusable = Array.from(
+          modal.querySelectorAll(FOCUSABLE_SELECTOR),
+        ).filter((el) => el.offsetParent !== null);
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+
+      function openProjectModal(p, triggerEl) {
+        lastProjectCardEl = triggerEl || null;
+        const modal = document.getElementById("project-modal");
+        document.getElementById("project-modal-content").innerHTML = `
+        <div class="space-y-6">
+          <div class="space-y-2 pr-8">
+            <div class="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] uppercase text-purple-300">
+              <span>${p.num}</span><span>·</span><span>${p.category}</span>
+            </div>
+            <h3 id="project-modal-title" class="font-display font-bold text-2xl sm:text-3xl text-white">${p.title}</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            ${p.tech.map((t) => `<span class="px-3 py-1 rounded-full text-xs bg-purple-500/15 border border-purple-400/25 text-purple-100">${t}</span>`).join("")}
+          </div>
+          <div class="space-y-3">
+            <h4 class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400">Key Implementation Highlights</h4>
+            <ul class="space-y-2.5 text-sm text-zinc-300 leading-relaxed">
+              ${p.bullets
+                .map(
+                  (b) => `
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-300 shrink-0 mt-0.5"></i>
+                  <span>${b}</span>
+                </li>
+              `,
+                )
+                .join("")}
+            </ul>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-white/10">
+            ${p.liveUrl ? `<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-white text-sm font-semibold"><i data-lucide="external-link" class="w-4 h-4"></i>Open Live Demo</a>` : ""}
+            <a href="${p.githubUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white text-sm font-medium transition"><i data-lucide="github" class="w-4 h-4"></i>View on GitHub</a>
+          </div>
+        </div>
+      `;
+        if (window.lucide) lucide.createIcons();
+        openModalEl(
+          modal,
+          triggerEl,
+          document.getElementById("close-project-modal"),
+          triggerEl,
+        );
+      }
+
+      function closeProjectModal() {
+        closeModalEl(
+          document.getElementById("project-modal"),
+          lastProjectCardEl,
+        );
+        lastProjectCardEl = null;
+      }
+
+      function openResumeModal(triggerEl) {
+        document.getElementById("resume-projects-list").innerHTML =
+          PROJECTS.map(
+            (p) => `
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <span class="text-sm font-semibold text-white">${p.title}</span>
+            <div class="flex gap-3 text-xs">
+              ${p.liveUrl ? `<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">Live Demo</a>` : ""}
+              <a href="${p.githubUrl}" target="_blank" rel="noopener noreferrer" class="text-purple-300 hover:underline">GitHub</a>
+            </div>
+          </div>
+          <p class="text-xs text-zinc-400">Tech: ${p.tech.join(", ")}</p>
+          <p class="text-xs text-zinc-300 leading-relaxed">${p.bullets[0]}</p>
+        </div>
+      `,
+          ).join("");
+        const modal = document.getElementById("resume-modal");
+        openModalEl(
+          modal,
+          triggerEl,
+          document.getElementById("close-resume-modal"),
+        );
+      }
+
+      function closeResumeModal() {
+        closeModalEl(document.getElementById("resume-modal"));
+      }
+
+      function renderMarquee(id, items, colorClass) {
+        const el = document.getElementById(id);
+        const pill = (name) => `
+        <span class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full glass-card text-sm font-medium text-zinc-200 whitespace-nowrap shrink-0 hover:border-purple-400/50 transition">
+          <span class="w-2 h-2 rounded-full ${colorClass}"></span>
+          ${name}
+        </span>
+      `;
+        el.innerHTML = items.concat(items).map(pill).join("");
+      }
+
+      // Animated counters
+      function initCounters() {
+        const stats = document.querySelectorAll(".count-up");
+        if (prefersReducedMotion) return;
+        const obs = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const el = entry.target;
+              const target = parseInt(el.dataset.target, 10);
+              const start = parseInt(el.dataset.start || "0", 10);
+              const dur = 950;
+              const t0 = performance.now();
+              const tick = (now) => {
+                const p = Math.min((now - t0) / dur, 1);
+                const eased = 1 - Math.pow(1 - p, 3);
+                el.textContent = Math.round(start + (target - start) * eased);
+                if (p < 1) requestAnimationFrame(tick);
+              };
+              requestAnimationFrame(tick);
+              obs.unobserve(el);
+            });
+          },
+          { threshold: 0.4 },
+        );
+        stats.forEach((s) => obs.observe(s));
+      }
+
+      // Client-side Resume Q&A Assistant with whole-word matching
+      function hasWord(text, pattern) {
+        return new RegExp(`\\b(?:${pattern})\\b`, "i").test(text);
+      }
+
+      function answerQuestion(q) {
+        const s = q.trim();
+        if (hasWord(s, "skills?|stacks?|tech(?:nologies)?|know|languages?")) {
+          return "Harshit works with the MERN stack: JavaScript (ES6+), SQL, HTML5, CSS3; Frontend with React.js, Next.js, Vite, Tailwind CSS; Backend with Node.js, Express.js, REST APIs, Socket.IO, JWT auth, Nodemailer OTP, RBAC, bcrypt, Multer, and Zod; Databases SQL, MongoDB, MongoDB Atlas, Mongoose; Tools Git, GitHub, Postman, Render, Vercel, ImageKit, and Google Gemini API.";
+        }
+        if (hasWord(s, "chat ai|gemini|bots?|ai")) {
+          return "His Chat AI project is a ChatGPT-style chatbot built with React.js (Vite), Node.js, Express.js, MongoDB, and the Google Gemini API. It streams replies in English, Hindi, or Hinglish, supports multi-turn memory, saved history, OTP signup verification, JWT per-device sessions, model fallback on 503/429 errors, Helmet, rate limiting, CSRF checks, Zod validation, and is live on Render.";
+        }
+        if (hasWord(s, "real[-\\s]?time|whatsup|socket(?:\\.io)?|whatsapp")) {
+          return "His Real-Time Chat Application uses React.js (Vite), Tailwind CSS, Node.js, Express.js, Socket.IO, and MongoDB Atlas. It supports 1-to-1 and group chat, typing indicators, read receipts, JWT refresh token rotation, 5-attempt login lockout, replies/edits/deletes/reactions, block/unblock, pagination, and ImageKit media sharing with magic-byte validation.";
+        }
+        if (hasWord(s, "auth(?:entication)?|otps?|jwt|security")) {
+          return "He built a dedicated Authentication & User Management API (Node.js, Express.js, MongoDB, JWT, bcrypt, Nodemailer) featuring bcrypt-hashed email OTP verification (5-minute expiry) and JWT access/refresh tokens stored in HTTP-only cookies with token rotation and session revocation.";
+        }
+        if (hasWord(s, "notes?|crud")) {
+          return "His Notes App is a full-stack CRUD app built with React.js (Vite), Axios, Node.js, Express.js, MongoDB, and Mongoose—complete with search, grid/list view, and dark/light theme, tested in Postman and deployed live on Render.";
+        }
+        if (hasWord(s, "images?|uploads?|multer")) {
+          return "His Image Upload App lets users post images with captions using React.js, Node.js, Express.js, Multer (file type and 10 MB validation), ImageKit storage, and MongoDB—deleting a post removes its stored image too.";
+        }
+        if (hasWord(s, "projects?|works?|portfolio")) {
+          return "Harshit has built 5 full-stack projects (4 deployed live on Render): (1) Real-Time Chat Application, (2) Chat AI (Gemini-Powered Chatbot), (3) Authentication & User Management API, (4) Notes App, and (5) Image Upload App. Scroll to My Work to inspect live demos and GitHub repos!";
+        }
+        if (
+          hasWord(
+            s,
+            "edu(?:cation)?|college|bca|degrees?|graduat(?:e|ed|es|ing|ion)",
+          )
+        ) {
+          return "Harshit is pursuing a Bachelor of Computer Applications (BCA) from Rajiv Academy for Technology and Management, Mathura (2024 – 2027, expected graduation 2027).";
+        }
+        if (hasWord(s, "contact|e-?mails?|phone|hire|reach|location")) {
+          return "You can reach Harshit at harshitkumarsharma52@gmail.com or +91 9557721478. He is based in Hathras, Uttar Pradesh, India, and is actively seeking a Full-Stack Developer internship.";
+        }
+        return "Harshit Kumar Sharma is a MERN stack developer and BCA student (2024–2027) from Hathras, UP, India, with 5 full-stack projects (4 live on Render). Try asking about his skills, Chat AI, Real-Time Chat, education, or contact info!";
+      }
+
+      function sendAiPrompt(text) {
+        const box = document.getElementById("ai-messages");
+        const userDiv = document.createElement("div");
+        userDiv.className =
+          "ml-auto max-w-[85%] p-3 rounded-2xl rounded-tr-sm bg-purple-600/45 border border-purple-400/30 text-white leading-relaxed";
+        userDiv.textContent = text;
+        box.appendChild(userDiv);
+
+        const typingDiv = document.createElement("div");
+        typingDiv.className =
+          "mr-auto inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl rounded-tl-sm bg-white/5 border border-white/10";
+        typingDiv.innerHTML =
+          '<span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>';
+        box.appendChild(typingDiv);
+        box.scrollTop = box.scrollHeight;
+
+        setTimeout(() => {
+          typingDiv.remove();
+          const botDiv = document.createElement("div");
+          botDiv.className =
+            "mr-auto max-w-[92%] p-3 rounded-2xl rounded-tl-sm bg-white/5 border border-white/10 text-zinc-200 leading-relaxed card-enter";
+          botDiv.textContent = answerQuestion(text);
+          box.appendChild(botDiv);
+          box.scrollTop = box.scrollHeight;
+        }, 420);
+      }
+
+      // Signature Three.js r128 Particle Field: "HKS" + pointer ripple -> 3D node network + orbital rings on scroll
+      function initThreeHero() {
+        const wrap = document.getElementById("hero-canvas-wrap");
+        const fallback = document.getElementById("webgl-fallback");
+        const heroSection = document.getElementById("hero");
+
+        if (!window.THREE || !wrap || prefersReducedMotion) {
+          if (fallback) fallback.classList.remove("hidden");
+          return;
+        }
+
+        let webglOk = false;
+        try {
+          const testCanvas = document.createElement("canvas");
+          webglOk = !!(
+            window.WebGLRenderingContext &&
+            (testCanvas.getContext("webgl") ||
+              testCanvas.getContext("experimental-webgl"))
+          );
+        } catch (e) {
+          webglOk = false;
+        }
+
+        if (!webglOk) {
+          if (fallback) fallback.classList.remove("hidden");
+          return;
+        }
+
+        try {
+          const isMobile = window.innerWidth < 768;
+          const PARTICLE_COUNT = isMobile ? 380 : 780;
+          const LINK_NODES = isMobile ? 54 : 88;
+          const LINK_DIST = isMobile ? 0.94 : 0.9;
+
+          const sampleTextPoints = (text, count) => {
+            const off = document.createElement("canvas");
+            const cw = 360,
+              ch = 160;
+            off.width = cw;
+            off.height = ch;
+            const ctx = off.getContext("2d");
+            ctx.fillStyle = "#000";
+            ctx.fillRect(0, 0, cw, ch);
+            ctx.fillStyle = "#fff";
+            ctx.font = 'bold 118px "Space Grotesk", "Inter", Arial, sans-serif';
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(text, cw / 2, ch / 2 + 4);
+
+            const data = ctx.getImageData(0, 0, cw, ch).data;
+            const candidates = [];
+            const step = isMobile ? 3 : 2;
+            for (let y = 0; y < ch; y += step) {
+              for (let x = 0; x < cw; x += step) {
+                if (data[(y * cw + x) * 4] > 140) {
+                  candidates.push({
+                    x: (x / cw - 0.5) * 3.9,
+                    y: -(y / ch - 0.5) * 1.75,
+                  });
+                }
+              }
+            }
+
+            const out = new Float32Array(count * 3);
+            for (let i = 0; i < count; i++) {
+              const pick = candidates.length
+                ? candidates[Math.floor((i * 7919) % candidates.length)]
+                : {
+                    x: (Math.random() - 0.5) * 3,
+                    y: (Math.random() - 0.5) * 1.5,
+                  };
+              out[i * 3] = pick.x + (Math.random() - 0.5) * 0.04;
+              out[i * 3 + 1] = pick.y + (Math.random() - 0.5) * 0.04;
+              out[i * 3 + 2] = (Math.random() - 0.5) * 0.3;
+            }
+            return out;
+          };
+
+          const scene = new THREE.Scene();
+          const width = wrap.clientWidth || 440;
+          const height = wrap.clientHeight || 440;
+          const camera = new THREE.PerspectiveCamera(
+            44,
+            width / height,
+            0.1,
+            100,
+          );
+          camera.position.z = 5.45;
+
+          const renderer = new THREE.WebGLRenderer({
+            alpha: true,
+            antialias: true,
+          });
+          renderer.setSize(width, height);
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          wrap.appendChild(renderer.domElement);
+
+          const group = new THREE.Group();
+          scene.add(group);
+
+          const hksPos = sampleTextPoints("HKS", PARTICLE_COUNT);
+          const netPos = new Float32Array(PARTICLE_COUNT * 3);
+          const currentPos = new Float32Array(PARTICLE_COUNT * 3);
+          const colors = new Float32Array(PARTICLE_COUNT * 3);
+          const phases = new Float32Array(PARTICLE_COUNT);
+
+          const cViolet = new THREE.Color("#c481ff");
+          const cCyan = new THREE.Color("#22d3ee");
+          const cWhite = new THREE.Color("#f4f0f9");
+          const tmpColor = new THREE.Color();
+
+          for (let i = 0; i < PARTICLE_COUNT; i++) {
+            const i3 = i * 3;
+            const t = (i + 0.5) / PARTICLE_COUNT;
+            const phi = Math.acos(1 - 2 * t);
+            const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+            const radius =
+              i < LINK_NODES
+                ? 1.55 + Math.random() * 0.72
+                : 1.15 + Math.random() * 1.48;
+            netPos[i3] = radius * Math.sin(phi) * Math.cos(theta);
+            netPos[i3 + 1] = radius * Math.cos(phi);
+            netPos[i3 + 2] = radius * Math.sin(phi) * Math.sin(theta);
+
+            // Start slightly scattered for a smooth opening assemble effect
+            currentPos[i3] = hksPos[i3] + (Math.random() - 0.5) * 1.4;
+            currentPos[i3 + 1] = hksPos[i3 + 1] + (Math.random() - 0.5) * 1.4;
+            currentPos[i3 + 2] = hksPos[i3 + 2] + (Math.random() - 0.5) * 1.2;
+
+            const mix = i / PARTICLE_COUNT;
+            tmpColor.copy(cViolet).lerp(cCyan, mix * 0.8);
+            if (i % 6 === 0) tmpColor.lerp(cWhite, 0.55);
+            colors[i3] = tmpColor.r;
+            colors[i3 + 1] = tmpColor.g;
+            colors[i3 + 2] = tmpColor.b;
+
+            phases[i] = Math.random() * Math.PI * 2;
+          }
+
+          const pGeo = new THREE.BufferGeometry();
+          pGeo.setAttribute(
+            "position",
+            new THREE.BufferAttribute(currentPos, 3),
+          );
+          pGeo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+
+          const spriteCanvas = document.createElement("canvas");
+          spriteCanvas.width = 64;
+          spriteCanvas.height = 64;
+          const sctx = spriteCanvas.getContext("2d");
+          const grad = sctx.createRadialGradient(32, 32, 2, 32, 32, 30);
+          grad.addColorStop(0, "rgba(255,255,255,1)");
+          grad.addColorStop(0.32, "rgba(233,213,255,0.88)");
+          grad.addColorStop(1, "rgba(124,58,237,0)");
+          sctx.fillStyle = grad;
+          sctx.fillRect(0, 0, 64, 64);
+          const spriteTex = new THREE.CanvasTexture(spriteCanvas);
+
+          const pMat = new THREE.PointsMaterial({
+            size: isMobile ? 0.14 : 0.125,
+            map: spriteTex,
+            vertexColors: true,
+            transparent: true,
+            opacity: 0.96,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending,
+          });
+
+          const points = new THREE.Points(pGeo, pMat);
+          group.add(points);
+
+          // Subtle orbital energy halo rings framing the particle sculpture
+          const haloMat1 = new THREE.MeshBasicMaterial({
+            color: 0xc481ff,
+            transparent: true,
+            opacity: 0.18,
+          });
+          const halo1 = new THREE.Mesh(
+            new THREE.TorusGeometry(2.15, 0.008, 12, 120),
+            haloMat1,
+          );
+          halo1.rotation.x = Math.PI * 0.42;
+          halo1.rotation.y = Math.PI * 0.12;
+          group.add(halo1);
+
+          const haloMat2 = new THREE.MeshBasicMaterial({
+            color: 0x22d3ee,
+            transparent: true,
+            opacity: 0.14,
+          });
+          const halo2 = new THREE.Mesh(
+            new THREE.TorusGeometry(2.38, 0.007, 12, 120),
+            haloMat2,
+          );
+          halo2.rotation.x = -Math.PI * 0.34;
+          halo2.rotation.y = -Math.PI * 0.18;
+          group.add(halo2);
+
+          // Node network connecting lines (visible as hero scrolls out)
+          const maxEdges = LINK_NODES * 5;
+          const linePositions = new Float32Array(maxEdges * 6);
+          const lineGeo = new THREE.BufferGeometry();
+          lineGeo.setAttribute(
+            "position",
+            new THREE.BufferAttribute(linePositions, 3),
+          );
+          lineGeo.setDrawRange(0, 0);
+          const lineMat = new THREE.LineBasicMaterial({
+            color: 0x22d3ee,
+            transparent: true,
+            opacity: 0,
+            blending: THREE.AdditiveBlending,
+          });
+          const lines = new THREE.LineSegments(lineGeo, lineMat);
+          group.add(lines);
+
+          // Pointer parallax, subtle repulsion & drag-to-orbit
+          let targetRotY = 0,
+            targetRotX = 0;
+          let pointerWorldX = 999,
+            pointerWorldY = 999;
+          let dragY = 0,
+            dragX = 0;
+          let isDragging = false,
+            lastX = 0,
+            lastY = 0;
+
+          wrap.addEventListener("pointerdown", (e) => {
+            isDragging = true;
+            lastX = e.clientX;
+            lastY = e.clientY;
+          });
+          wrap.addEventListener("pointerleave", () => {
+            pointerWorldX = 999;
+            pointerWorldY = 999;
+          });
+          window.addEventListener("pointerup", () => {
+            isDragging = false;
+          });
+          window.addEventListener(
+            "pointermove",
+            (e) => {
+              if (isDragging) {
+                dragY += (e.clientX - lastX) * 0.008;
+                dragX += (e.clientY - lastY) * 0.008;
+                lastX = e.clientX;
+                lastY = e.clientY;
+              } else {
+                const rect = wrap.getBoundingClientRect();
+                const nx =
+                  ((e.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1;
+                const ny = -(
+                  ((e.clientY - rect.top) / Math.max(1, rect.height)) * 2 -
+                  1
+                );
+                targetRotY = Math.max(-1, Math.min(1, nx)) * 0.34;
+                targetRotX = Math.max(-1, Math.min(1, -ny)) * 0.22;
+                if (Math.abs(nx) <= 1 && Math.abs(ny) <= 1) {
+                  pointerWorldX = nx * 2.2;
+                  pointerWorldY = ny * 2.2;
+                }
+              }
+            },
+            { passive: true },
+          );
+
+          let targetMorph = 0;
+          let morph = 0;
+          const updateScrollMorph = () => {
+            const rect = heroSection.getBoundingClientRect();
+            const h = Math.max(1, rect.height);
+            targetMorph = Math.max(0, Math.min(1, -rect.top / (h * 0.72)));
+          };
+          window.addEventListener("scroll", updateScrollMorph, {
+            passive: true,
+          });
+          updateScrollMorph();
+
+          let inView = true;
+          let rafId = null;
+          const clock = new THREE.Clock();
+
+          const renderFrame = () => {
+            if (!inView) {
+              rafId = null;
+              return;
+            }
+            rafId = requestAnimationFrame(renderFrame);
+            const t = clock.getElapsedTime();
+
+            morph += (targetMorph - morph) * 0.085;
+            const easedMorph = morph * morph * (3 - 2 * morph);
+
+            const posAttr = pGeo.attributes.position.array;
+            for (let i = 0; i < PARTICLE_COUNT; i++) {
+              const i3 = i * 3;
+              const driftX =
+                Math.sin(t * 1.15 + phases[i]) * (0.022 + easedMorph * 0.055);
+              const driftY =
+                Math.cos(t * 0.95 + phases[i]) * (0.022 + easedMorph * 0.05);
+              let tx =
+                hksPos[i3] + (netPos[i3] - hksPos[i3]) * easedMorph + driftX;
+              let ty =
+                hksPos[i3 + 1] +
+                (netPos[i3 + 1] - hksPos[i3 + 1]) * easedMorph +
+                driftY;
+              const tz =
+                hksPos[i3 + 2] + (netPos[i3 + 2] - hksPos[i3 + 2]) * easedMorph;
+
+              // Gentle pointer ripple deflection when hovering the HKS sculpture
+              const pdx = tx - pointerWorldX;
+              const pdy = ty - pointerWorldY;
+              const pDistSq = pdx * pdx + pdy * pdy;
+              if (pDistSq < 0.72 && pDistSq > 0.0001) {
+                const force = (1 - pDistSq / 0.72) * 0.28;
+                const pDist = Math.sqrt(pDistSq);
+                tx += (pdx / pDist) * force;
+                ty += (pdy / pDist) * force;
+              }
+
+              // Smooth spring-like convergence from opening scatter & morph
+              posAttr[i3] += (tx - posAttr[i3]) * 0.12;
+              posAttr[i3 + 1] += (ty - posAttr[i3 + 1]) * 0.12;
+              posAttr[i3 + 2] += (tz - posAttr[i3 + 2]) * 0.12;
+            }
+            pGeo.attributes.position.needsUpdate = true;
+
+            if (easedMorph > 0.04) {
+              let edgeCount = 0;
+              const distSqMax = LINK_DIST * LINK_DIST;
+              for (let i = 0; i < LINK_NODES && edgeCount < maxEdges; i++) {
+                const ax = posAttr[i * 3],
+                  ay = posAttr[i * 3 + 1],
+                  az = posAttr[i * 3 + 2];
+                for (
+                  let j = i + 1;
+                  j < LINK_NODES && edgeCount < maxEdges;
+                  j++
+                ) {
+                  const dx = ax - posAttr[j * 3];
+                  const dy = ay - posAttr[j * 3 + 1];
+                  const dz = az - posAttr[j * 3 + 2];
+                  if (dx * dx + dy * dy + dz * dz < distSqMax) {
+                    const li = edgeCount * 6;
+                    linePositions[li] = ax;
+                    linePositions[li + 1] = ay;
+                    linePositions[li + 2] = az;
+                    linePositions[li + 3] = posAttr[j * 3];
+                    linePositions[li + 4] = posAttr[j * 3 + 1];
+                    linePositions[li + 5] = posAttr[j * 3 + 2];
+                    edgeCount++;
+                  }
+                }
+              }
+              lineGeo.setDrawRange(0, edgeCount * 2);
+              lineGeo.attributes.position.needsUpdate = true;
+              lineMat.opacity = Math.min(0.48, easedMorph * 0.58);
+            } else {
+              lineGeo.setDrawRange(0, 0);
+              lineMat.opacity = 0;
+            }
+
+            halo1.rotation.z = t * 0.22;
+            halo2.rotation.z = -t * 0.16;
+            haloMat1.opacity = 0.14 + easedMorph * 0.22;
+            haloMat2.opacity = 0.1 + easedMorph * 0.2;
+
+            const autoSpin = easedMorph * (t * 0.16);
+            group.rotation.y +=
+              (targetRotY + dragY + autoSpin - group.rotation.y) * 0.06;
+            group.rotation.x += (targetRotX + dragX - group.rotation.x) * 0.06;
+            group.position.y = Math.sin(t * 1.1) * 0.06;
+
+            renderer.render(scene, camera);
+          };
+
+          const viewObs = new IntersectionObserver(
+            (entries) => {
+              inView = entries[0].isIntersecting;
+              if (inView && !rafId) renderFrame();
+            },
+            { threshold: 0.01 },
+          );
+          viewObs.observe(heroSection);
+
+          window.addEventListener("resize", () => {
+            const w = wrap.clientWidth;
+            const h = wrap.clientHeight;
+            if (!w || !h) return;
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+            renderer.setSize(w, h);
+          });
+
+          renderFrame();
+
+          window.addEventListener("beforeunload", () => {
+            if (rafId) cancelAnimationFrame(rafId);
+            viewObs.disconnect();
+            renderer.dispose();
+          });
+        } catch (err) {
+          if (fallback) fallback.classList.remove("hidden");
+        }
+      }
+
+      // GSAP + ScrollTrigger choreography (zero pinning, spring-like Framer easing)
+      function initGSAPMotion() {
+        if (!hasGSAP() || prefersReducedMotion) return;
+        if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+
+        // Hero entrance stagger
+        gsap.from(".hero-stagger", {
+          y: 28,
+          opacity: 0,
+          duration: 0.88,
+          stagger: 0.08,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+        });
+
+        // Kinetic H1 letters flip in
+        gsap.from(".hero-char", {
+          y: 44,
+          rotationX: -75,
+          opacity: 0,
+          duration: 0.78,
+          stagger: 0.032,
+          delay: 0.14,
+          ease: "back.out(1.45)",
+          clearProps: "transform,opacity",
+        });
+
+        // Masked clip-path wipe on section headings
+        gsap.utils.toArray(".section-heading").forEach((h) => {
+          gsap.from(h, {
+            clipPath: "inset(0 100% 0 0)",
+            x: -24,
+            opacity: 0,
+            duration: 0.85,
+            ease: "power3.out",
+            clearProps: "clipPath,transform,opacity",
+            scrollTrigger: {
+              trigger: h,
+              start: "top 88%",
+              once: true,
+            },
+          });
+        });
+
+        // Gentle section reveals
+        gsap.utils.toArray(".reveal").forEach((sec) => {
+          gsap.from(sec, {
+            y: 30,
+            opacity: 0,
+            duration: 0.78,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+            scrollTrigger: {
+              trigger: sec,
+              start: "top 88%",
+              once: true,
+            },
+          });
+        });
+
+        // Staggered spring entrance for stats cards, service cards & skill chips
+        gsap.from(".stat-item", {
+          y: 26,
+          scale: 0.92,
+          opacity: 0,
+          duration: 0.65,
+          stagger: 0.07,
+          ease: "back.out(1.35)",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: "#stats-strip",
+            start: "top 86%",
+            once: true,
+          },
+        });
+
+        gsap.from(".service-card", {
+          y: 36,
+          opacity: 0,
+          duration: 0.78,
+          stagger: 0.14,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: "#services",
+            start: "top 78%",
+            once: true,
+          },
+        });
+
+        gsap.from(".skill-chip", {
+          scale: 0.82,
+          y: 12,
+          opacity: 0,
+          duration: 0.45,
+          stagger: 0.025,
+          ease: "back.out(1.6)",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: "#services",
+            start: "top 70%",
+            once: true,
+          },
+        });
+
+        // Timeline spine draws on scroll via GSAP ScrollTrigger (scrub, no pinning)
+        const timeline = document.getElementById("timeline-container");
+        const beam = document.getElementById("timeline-beam");
+        const nodes = document.querySelectorAll(".timeline-node");
+        if (timeline && beam && window.ScrollTrigger) {
+          gsap.fromTo(
+            beam,
+            { scaleY: 0 },
+            {
+              scaleY: 1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: timeline,
+                start: "top 72%",
+                end: "bottom 68%",
+                scrub: 0.35,
+                onUpdate: (self) => {
+                  nodes.forEach((node, i) => {
+                    const threshold = (i + 0.15) / Math.max(1, nodes.length);
+                    node.classList.toggle(
+                      "lit",
+                      self.progress >= threshold * 0.85,
+                    );
+                  });
+                },
+              },
+            },
+          );
+        }
+
+        // Alternating slide-in for timeline items
+        gsap.utils.toArray(".timeline-item").forEach((item, idx) => {
+          gsap.from(item, {
+            x: idx % 2 === 0 ? -28 : 28,
+            y: 22,
+            opacity: 0,
+            duration: 0.76,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+            scrollTrigger: {
+              trigger: item,
+              start: "top 86%",
+              once: true,
+            },
+          });
+        });
+
+        // Contact form fields stagger
+        gsap.from("#contact-form > *", {
+          y: 18,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.06,
+          ease: "power2.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: "#contact-form",
+            start: "top 84%",
+            once: true,
+          },
+        });
+
+        // Subtle scroll parallax on background ambient aura blobs
+        gsap.to("#aura-1", {
+          y: 140,
+          ease: "none",
+          scrollTrigger: {
+            trigger: document.body,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: true,
+          },
+        });
+        gsap.to("#aura-2", {
+          y: -140,
+          ease: "none",
+          scrollTrigger: {
+            trigger: document.body,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: true,
+          },
+        });
+      }
+
+      // Scroll effects: progress bar, active nav spy, back-to-top, smooth velocity-reactive marquee
+      function initScrollFX() {
+        const progressBar = document.getElementById("scroll-progress");
+        const navbar = document.getElementById("navbar");
+        const backTop = document.getElementById("back-to-top");
+        const timeline = document.getElementById("timeline-container");
+        const beam = document.getElementById("timeline-beam");
+        const nodes = document.querySelectorAll(".timeline-node");
+        const navLinks = document.querySelectorAll(
+          "#desktop-nav a[data-section]",
+        );
+        const sections = Array.from(navLinks)
+          .map((a) => document.getElementById(a.dataset.section))
+          .filter(Boolean);
+
+        const useFallbackBeam = !hasGSAP() || prefersReducedMotion;
+
+        // Velocity-reactive marquee playback rate with smooth decay
+        let lastScrollY = window.scrollY;
+        let targetRate = 1;
+        let currentRate = 1;
+        let rateTimer = null;
+
+        const updateMarqueeRate = () => {
+          if (prefersReducedMotion || !Element.prototype.getAnimations) return;
+          currentRate += (targetRate - currentRate) * 0.14;
+          document.querySelectorAll(".marquee-track").forEach((track) => {
+            track
+              .getAnimations()
+              .forEach((anim) => anim.updatePlaybackRate(currentRate));
+          });
+          if (Math.abs(targetRate - currentRate) > 0.02) {
+            rateTimer = requestAnimationFrame(updateMarqueeRate);
+          } else {
+            rateTimer = null;
+          }
+        };
+
+        let scrollDecay = null;
+        const onScroll = () => {
+          const scrollTop = window.scrollY;
+          const docH = Math.max(
+            1,
+            document.documentElement.scrollHeight - window.innerHeight,
+          );
+          progressBar.style.transform = `scaleX(${(scrollTop / docH).toFixed(4)})`;
+
+          navbar.classList.toggle("scrolled", scrollTop > 32);
+          backTop.classList.toggle("show", scrollTop > 480);
+
+          if (useFallbackBeam && timeline && beam) {
+            const rect = timeline.getBoundingClientRect();
+            const viewMid = window.innerHeight * 0.68;
+            const pct = Math.max(
+              0,
+              Math.min(1, (viewMid - rect.top) / rect.height),
+            );
+            beam.style.transform = `scaleY(${pct.toFixed(3)})`;
+            nodes.forEach((node, i) => {
+              const threshold = (i + 0.15) / Math.max(1, nodes.length);
+              node.classList.toggle("lit", pct >= threshold * 0.85);
+            });
+          }
+
+          // Smooth velocity boost for tech stack marquee
+          const delta = Math.abs(scrollTop - lastScrollY);
+          lastScrollY = scrollTop;
+          targetRate = 1 + Math.min(4.2, delta / 14);
+          if (!rateTimer) rateTimer = requestAnimationFrame(updateMarqueeRate);
+          clearTimeout(scrollDecay);
+          scrollDecay = setTimeout(() => {
+            targetRate = 1;
+            if (!rateTimer)
+              rateTimer = requestAnimationFrame(updateMarqueeRate);
+          }, 120);
+
+          let current = "";
+          sections.forEach((sec) => {
+            if (scrollTop >= sec.offsetTop - 220) current = sec.id;
+          });
+          navLinks.forEach((a) =>
+            a.classList.toggle("active", a.dataset.section === current),
+          );
+        };
+
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+
+        backTop.addEventListener("click", () =>
+          window.scrollTo({ top: 0, behavior: "smooth" }),
+        );
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        if (window.lucide) lucide.createIcons();
+
+        initKineticHeroTitle();
+        renderProjects();
+        renderMarquee("marquee-row-1", STACK_ROW_1, "bg-purple-400");
+        renderMarquee("marquee-row-2", STACK_ROW_2, "bg-cyan-400");
+        initThreeHero();
+        initAtmosphereFX();
+        bindCardEffects(document);
+        bindMagnetic();
+        initCounters();
+        initGSAPMotion();
+        initScrollFX();
+
+        // Initialize sliding pill on active filter button
+        const initialActiveFilter = document.querySelector(
+          "#project-filters .filter-btn.active",
+        );
+        requestAnimationFrame(() => moveFilterPill(initialActiveFilter, true));
+        window.addEventListener("resize", () => {
+          moveFilterPill(
+            document.querySelector("#project-filters .filter-btn.active"),
+            true,
+          );
+        });
+
+        // Rotating hero role
+        const roles = [
+          "Full-Stack Developer",
+          "MERN Stack Developer",
+          "Socket.IO & API Builder",
+          "Gemini AI Integrator",
+        ];
+        let roleIdx = 0;
+        const roleEl = document.getElementById("role-rotator");
+        if (!prefersReducedMotion) {
+          setInterval(() => {
+            roleIdx = (roleIdx + 1) % roles.length;
+            roleEl.classList.remove("role-animate");
+            void roleEl.offsetWidth;
+            roleEl.textContent = roles[roleIdx];
+            roleEl.classList.add("role-animate");
+          }, 2800);
+        }
+
+        // Mobile menu
+        const mobileBtn = document.getElementById("mobile-menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+        mobileBtn.addEventListener("click", () =>
+          mobileMenu.classList.toggle("hidden"),
+        );
+        document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+          link.addEventListener("click", () =>
+            mobileMenu.classList.add("hidden"),
+          );
+        });
+
+        // Project filter buttons with sliding active pill
+        document.querySelectorAll(".filter-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeFilter = btn.dataset.filter;
+            document.querySelectorAll(".filter-btn").forEach((b) => {
+              b.className =
+                "filter-btn px-4 py-2 rounded-full text-xs font-semibold tracking-wider uppercase transition text-zinc-300 hover:text-white";
+            });
+            btn.className =
+              "filter-btn active px-4 py-2 rounded-full text-xs font-semibold tracking-wider uppercase transition text-white";
+            moveFilterPill(btn);
+            renderProjects();
+          });
+        });
+
+        // Modals
+        document
+          .getElementById("close-project-modal")
+          .addEventListener("click", closeProjectModal);
+        document
+          .getElementById("project-modal")
+          .addEventListener("click", (e) => {
+            if (e.target.id === "project-modal") closeProjectModal();
+          });
+        document
+          .getElementById("open-resume-btn")
+          .addEventListener("click", (e) => openResumeModal(e.currentTarget));
+        document
+          .getElementById("open-resume-mobile-btn")
+          .addEventListener("click", () => {
+            mobileMenu.classList.add("hidden");
+            openResumeModal(mobileBtn);
+          });
+        document
+          .getElementById("close-resume-modal")
+          .addEventListener("click", closeResumeModal);
+        document
+          .getElementById("resume-modal")
+          .addEventListener("click", (e) => {
+            if (e.target.id === "resume-modal") closeResumeModal();
+          });
+
+        document.addEventListener("keydown", (e) => {
+          trapModalFocus(e);
+          if (e.key === "Escape") {
+            const openModal = getOpenModal();
+            if (openModal) {
+              closeModalEl(
+                openModal,
+                openModal.id === "project-modal" ? lastProjectCardEl : null,
+              );
+              if (openModal.id === "project-modal") lastProjectCardEl = null;
+            } else {
+              document.getElementById("ai-drawer").classList.remove("open");
+            }
+          }
+        });
+
+        // Copy buttons
+        document.querySelectorAll(".copy-btn").forEach((btn) => {
+          btn.addEventListener("click", () =>
+            copyText(btn.dataset.copy, btn.dataset.label),
+          );
+        });
+
+        // Contact form -> prefilled mailto
+        document
+          .getElementById("contact-form")
+          .addEventListener("submit", (e) => {
+            e.preventDefault();
+            const name = document.getElementById("msg-name").value.trim();
+            const email = document.getElementById("msg-email").value.trim();
+            const body = document.getElementById("msg-body").value.trim();
+            if (!name || !email || !body) {
+              showToast("Please fill in all fields.");
+              return;
+            }
+            const subject = encodeURIComponent(
+              `Portfolio Inquiry from ${name}`,
+            );
+            const mailBody = encodeURIComponent(
+              `${body}\n\nFrom: ${name} (${email})`,
+            );
+            window.open(
+              `mailto:harshitkumarsharma52@gmail.com?subject=${subject}&body=${mailBody}`,
+              "_blank",
+            );
+            showToast("Email draft ready in your mail app!");
+            e.target.reset();
+          });
+
+        // AI Drawer
+        const aiDrawer = document.getElementById("ai-drawer");
+        document
+          .getElementById("ai-fab")
+          .addEventListener("click", () => aiDrawer.classList.toggle("open"));
+        document
+          .getElementById("hero-ask-ai-btn")
+          .addEventListener("click", () => {
+            aiDrawer.classList.add("open");
+            setTimeout(() => document.getElementById("ai-input").focus(), 200);
+          });
+        document
+          .getElementById("close-ai-drawer")
+          .addEventListener("click", () => aiDrawer.classList.remove("open"));
+
+        document.querySelectorAll(".ai-chip").forEach((chip) => {
+          chip.addEventListener("click", () =>
+            sendAiPrompt(chip.textContent.trim()),
+          );
+        });
+        document.getElementById("ai-form").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const input = document.getElementById("ai-input");
+          const q = input.value.trim();
+          if (!q) return;
+          input.value = "";
+          sendAiPrompt(q);
+        });
+      });
+    </script>
+  </body>
+</html>
