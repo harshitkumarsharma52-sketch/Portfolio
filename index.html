@@ -4,6 +4,26 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Harshit Kumar Sharma — Full-Stack Developer (MERN Stack)</title>
+    <meta
+      name="description"
+      content="MERN stack developer and BCA student (2027) building React.js frontends, Node.js/Express.js REST APIs on MongoDB, Socket.IO real-time apps, and Google Gemini AI integrations."
+    />
+    <meta name="theme-color" content="#07050a" />
+    <meta
+      property="og:title"
+      content="Harshit Kumar Sharma — Full-Stack Developer (MERN Stack)"
+    />
+    <meta
+      property="og:description"
+      content="5 full-stack projects (4 live on Render) — React.js, Node.js, Express.js, MongoDB, Socket.IO & Google Gemini AI."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%237c3aed'/%3E%3Cstop offset='100%25' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2307050a' stroke='url(%23g)' stroke-width='3'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='22' fill='%23f4f0f9'%3EHKS%3C/text%3E%3C/svg%3E"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -299,17 +319,53 @@
         -webkit-text-fill-color: transparent;
       }
 
-      /* Hero kinetic letters */
+      /* Mobile GPU perf: lighter blurs on small screens */
+      @media (max-width: 767px) {
+        .aura-purple {
+          filter: blur(42px);
+        }
+        .aura-cyan {
+          filter: blur(44px);
+        }
+        .glass-card {
+          backdrop-filter: blur(10px);
+          -webkit-backdrop-filter: blur(10px);
+        }
+      }
+
+      /* Elevated Hero Name Style & kinetic letters */
+      .hero-name-wrap {
+        position: relative;
+        display: inline-block;
+      }
+      .hero-name-underline {
+        height: 2.5px;
+        width: 100%;
+        margin-top: 0.45rem;
+        border-radius: 9999px;
+        background: linear-gradient(
+          90deg,
+          transparent 0%,
+          #7c3aed 18%,
+          #c481ff 50%,
+          #22d3ee 82%,
+          transparent 100%
+        );
+        background-size: 200% auto;
+        opacity: 0.75;
+        box-shadow: 0 0 18px rgba(196, 129, 255, 0.55);
+        animation: shimmerText 5.5s linear infinite;
+      }
       .hero-char {
         display: inline-block;
-        will-change: transform, opacity;
+        will-change: transform;
         transition:
-          transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-          filter 0.32s ease;
+          transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+          text-shadow 0.28s ease;
       }
       .hero-char:hover {
-        transform: translateY(-9px) scale(1.08) rotate(-3deg);
-        filter: drop-shadow(0 0 18px rgba(196, 129, 255, 0.75));
+        transform: translateY(-8px) scale(1.08) rotate(-3deg);
+        filter: drop-shadow(0 0 14px rgba(196, 129, 255, 0.85));
       }
 
       /* Floating glass pill navbar */
@@ -699,6 +755,56 @@
         pointer-events: auto;
       }
 
+      /* Mini UI preview shimmer cursor */
+      @keyframes blinkBar {
+        0%,
+        49% {
+          opacity: 1;
+        }
+        50%,
+        100% {
+          opacity: 0;
+        }
+      }
+      .ai-cursor-bar {
+        display: inline-block;
+        width: 5px;
+        height: 10px;
+        border-radius: 1px;
+        background: #22d3ee;
+        vertical-align: middle;
+        animation: blinkBar 1s steps(1) infinite;
+      }
+
+      /* Upgraded Toolbox bento cards & skill pills */
+      .toolbox-tab {
+        position: relative;
+        z-index: 1;
+        transition: color 0.25s ease;
+      }
+      .toolbox-pill {
+        transition:
+          transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1),
+          border-color 0.25s ease,
+          background-color 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+      .toolbox-pill:hover {
+        transform: translateY(-3px) scale(1.04);
+        box-shadow: 0 10px 24px -10px rgba(196, 129, 255, 0.55);
+      }
+      .toolbox-card.dimmed {
+        opacity: 0.28;
+        transform: scale(0.985);
+      }
+
+      /* Command palette items */
+      .cmd-item.selected {
+        background: rgba(124, 58, 237, 0.28);
+        border-color: rgba(196, 129, 255, 0.45);
+        color: #ffffff;
+      }
+
       /* Custom scrollbar */
       ::-webkit-scrollbar {
         width: 8px;
@@ -813,6 +919,19 @@
             >CONTACT</a
           >
           <button
+            id="open-cmd-btn"
+            type="button"
+            aria-label="Open quick command palette"
+            class="hidden lg:inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-[10px] font-semibold tracking-wider text-zinc-300 hover:text-white bg-white/5 hover:bg-purple-500/15 border border-white/10 hover:border-purple-400/40 transition"
+          >
+            <i data-lucide="search" class="w-3 h-3 text-purple-300"></i>
+            <span>Quick Menu</span>
+            <kbd
+              class="px-1.5 py-0.5 rounded bg-black/50 border border-white/10 text-[9px] font-mono text-zinc-400"
+              >Ctrl K</kbd
+            >
+          </button>
+          <button
             id="open-resume-btn"
             type="button"
             class="magnetic inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[11px] font-semibold tracking-widest uppercase border border-purple-400/45 bg-purple-500/12 text-purple-100 hover:bg-purple-500/25 hover:border-cyan-300/70 transition"
@@ -907,12 +1026,15 @@
               >
                 Hello! I'm
               </p>
-              <h1
-                class="font-display font-bold text-4xl sm:text-6xl xl:text-7xl leading-[1.04] tracking-tight text-gradient uppercase"
-              >
-                Harshit<br class="hidden sm:block" />
-                Kumar Sharma
-              </h1>
+              <div class="hero-name-wrap">
+                <h1
+                  class="font-display font-extrabold text-4xl sm:text-6xl xl:text-[4.65rem] leading-[1.01] tracking-[-0.03em] text-gradient uppercase drop-shadow-[0_4px_28px_rgba(124,58,237,0.32)]"
+                >
+                  Harshit<br class="hidden sm:block" />
+                  Kumar Sharma
+                </h1>
+                <div class="hero-name-underline" aria-hidden="true"></div>
+              </div>
             </div>
 
             <div
@@ -985,6 +1107,16 @@
               >
                 <i data-lucide="mail" class="w-4 h-4"></i>
               </a>
+              <button
+                type="button"
+                data-copy="harshitkumarsharma52@gmail.com"
+                data-label="Email"
+                class="copy-btn magnetic inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-[11px] font-medium text-zinc-300 hover:text-white hover:border-cyan-300/60 hover:bg-cyan-500/10 transition"
+                title="Copy email address"
+              >
+                <i data-lucide="copy" class="w-3.5 h-3.5 text-cyan-300"></i>
+                <span class="hidden sm:inline">Copy Email</span>
+              </button>
               <span class="h-4 w-px bg-white/15"></span>
               <span class="text-xs text-zinc-500 flex items-center gap-1.5">
                 <i
@@ -1046,7 +1178,7 @@
                   data-lucide="sparkles"
                   class="w-3 h-3 text-purple-400/70"
                 ></i>
-                Scroll to morph network
+                Drag · Double-click reset · Scroll morph
               </div>
             </div>
           </div>
@@ -1546,30 +1678,83 @@
         </div>
       </section>
 
-      <!-- TECH STACK MARQUEE -->
-      <section id="stack" class="py-20 sm:py-24 overflow-hidden">
-        <div
-          class="max-w-7xl mx-auto px-5 sm:px-8 mb-10 text-center space-y-2 reveal"
-        >
-          <p
-            class="text-xs font-semibold tracking-[0.25em] uppercase text-purple-400"
+      <!-- TECH STACK / INTERACTIVE TOOLBOX -->
+      <section id="stack" class="py-20 sm:py-28 overflow-hidden">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 mb-10 reveal">
+          <div
+            class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10"
           >
-            Toolbox
-          </p>
-          <h2
-            class="section-heading font-display font-bold text-3xl sm:text-5xl text-white"
-          >
-            Tech Stack
-          </h2>
+            <div class="space-y-2 text-center md:text-left">
+              <p
+                class="text-xs font-semibold tracking-[0.25em] uppercase text-purple-400"
+              >
+                Toolbox
+              </p>
+              <h2
+                class="section-heading font-display font-bold text-3xl sm:text-5xl text-white"
+              >
+                Tech <span class="text-gradient-purple">Stack</span>
+              </h2>
+            </div>
+
+            <!-- Category Filter Tabs -->
+            <div
+              id="toolbox-tabs"
+              class="inline-flex flex-wrap justify-center md:justify-end gap-1.5 p-1.5 rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-md"
+            >
+              <button
+                type="button"
+                data-toolbox="all"
+                class="toolbox-tab px-3.5 py-1.5 rounded-full text-[11px] font-semibold tracking-wider uppercase bg-gradient-to-r from-violet-600 to-purple-500 text-white shadow-lg shadow-purple-900/40"
+              >
+                All
+              </button>
+              <button
+                type="button"
+                data-toolbox="frontend"
+                class="toolbox-tab px-3.5 py-1.5 rounded-full text-[11px] font-semibold tracking-wider uppercase text-zinc-300 hover:text-white"
+              >
+                Frontend
+              </button>
+              <button
+                type="button"
+                data-toolbox="backend"
+                class="toolbox-tab px-3.5 py-1.5 rounded-full text-[11px] font-semibold tracking-wider uppercase text-zinc-300 hover:text-white"
+              >
+                Backend
+              </button>
+              <button
+                type="button"
+                data-toolbox="database"
+                class="toolbox-tab px-3.5 py-1.5 rounded-full text-[11px] font-semibold tracking-wider uppercase text-zinc-300 hover:text-white"
+              >
+                Database
+              </button>
+              <button
+                type="button"
+                data-toolbox="tools"
+                class="toolbox-tab px-3.5 py-1.5 rounded-full text-[11px] font-semibold tracking-wider uppercase text-zinc-300 hover:text-white"
+              >
+                AI &amp; Tools
+              </button>
+            </div>
+          </div>
+
+          <!-- Bento Category Grid -->
+          <div
+            id="toolbox-grid"
+            class="grid grid-cols-1 md:grid-cols-2 gap-5"
+          ></div>
         </div>
 
-        <div class="space-y-4 marquee-wrapper marquee-fade">
+        <!-- Subtle Velocity-Reactive Marquee Ribbon -->
+        <div class="space-y-3.5 marquee-wrapper marquee-fade mt-8">
           <div class="relative flex overflow-hidden">
-            <div class="marquee-track gap-4 pr-4" id="marquee-row-1"></div>
+            <div class="marquee-track gap-3.5 pr-3.5" id="marquee-row-1"></div>
           </div>
           <div class="relative flex overflow-hidden">
             <div
-              class="marquee-track reverse gap-4 pr-4"
+              class="marquee-track reverse gap-3.5 pr-3.5"
               id="marquee-row-2"
             ></div>
           </div>
@@ -1964,6 +2149,55 @@
       </div>
     </div>
 
+    <!-- QUICK COMMAND PALETTE (Ctrl+K / Cmd+K) -->
+    <div
+      id="cmd-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      aria-label="Quick command palette"
+      class="modal-backdrop fixed inset-0 z-[55] flex items-start justify-center pt-[14vh] px-4 bg-black/75 backdrop-blur-md"
+    >
+      <div
+        class="modal-panel w-full max-w-lg glass-card rounded-2xl border border-purple-400/35 shadow-2xl overflow-hidden"
+      >
+        <div
+          class="flex items-center gap-3 px-4 py-3.5 border-b border-white/10 bg-black/30"
+        >
+          <i data-lucide="search" class="w-4 h-4 text-purple-300 shrink-0"></i>
+          <input
+            id="cmd-input"
+            type="text"
+            placeholder="Jump to section, project, or action..."
+            autocomplete="off"
+            class="w-full bg-transparent text-sm text-white placeholder-zinc-500 focus:outline-none"
+          />
+          <kbd
+            class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] font-mono text-zinc-400 shrink-0"
+            >ESC</kbd
+          >
+        </div>
+        <div id="cmd-list" class="max-h-72 overflow-y-auto p-2 space-y-1"></div>
+        <div
+          class="px-4 py-2 border-t border-white/10 bg-black/30 flex items-center justify-between text-[10px] text-zinc-500"
+        >
+          <span
+            ><kbd
+              class="px-1 py-0.5 rounded bg-white/5 border border-white/10 font-mono"
+              >↑↓</kbd
+            >
+            navigate ·
+            <kbd
+              class="px-1 py-0.5 rounded bg-white/5 border border-white/10 font-mono"
+              >↵</kbd
+            >
+            select</span
+          >
+          <span>HKS Quick Menu</span>
+        </div>
+      </div>
+    </div>
+
     <!-- Back to top button -->
     <button
       id="back-to-top"
@@ -2253,6 +2487,85 @@
         "Google Gemini API",
       ];
 
+      const TOOLBOX_GROUPS = [
+        {
+          id: "frontend",
+          title: "Frontend",
+          subtitle: "Interfaces, styling & client state",
+          icon: "layout",
+          accentText: "text-purple-300",
+          iconBg: "bg-purple-500/15 border-purple-400/35 text-purple-300",
+          pillStyle:
+            "border-purple-400/20 hover:border-purple-300/70 hover:bg-purple-500/15 text-purple-50",
+          dot: "bg-purple-400",
+          items: [
+            "React.js",
+            "Next.js",
+            "Vite",
+            "Tailwind CSS",
+            "JavaScript (ES6+)",
+            "HTML5",
+            "CSS3",
+            "Axios",
+          ],
+        },
+        {
+          id: "backend",
+          title: "Backend & Security",
+          subtitle: "APIs, sockets, auth & validation",
+          icon: "server",
+          accentText: "text-cyan-300",
+          iconBg: "bg-cyan-500/15 border-cyan-400/35 text-cyan-300",
+          pillStyle:
+            "border-cyan-400/20 hover:border-cyan-300/70 hover:bg-cyan-500/15 text-cyan-50",
+          dot: "bg-cyan-400",
+          items: [
+            "Node.js",
+            "Express.js",
+            "REST APIs",
+            "Socket.IO",
+            "JWT Authentication",
+            "Nodemailer",
+            "RBAC",
+            "bcrypt",
+            "Multer",
+            "Zod",
+          ],
+        },
+        {
+          id: "database",
+          title: "Databases",
+          subtitle: "Relational & document data modeling",
+          icon: "database",
+          accentText: "text-emerald-300",
+          iconBg: "bg-emerald-500/15 border-emerald-400/35 text-emerald-300",
+          pillStyle:
+            "border-emerald-400/20 hover:border-emerald-300/70 hover:bg-emerald-500/15 text-emerald-50",
+          dot: "bg-emerald-400",
+          items: ["MongoDB", "MongoDB Atlas", "Mongoose", "SQL"],
+        },
+        {
+          id: "tools",
+          title: "AI, Cloud & Tools",
+          subtitle: "LLMs, media storage & deployment",
+          icon: "wrench",
+          accentText: "text-violet-300",
+          iconBg: "bg-violet-500/15 border-violet-400/35 text-violet-300",
+          pillStyle:
+            "border-violet-400/20 hover:border-violet-300/70 hover:bg-violet-500/15 text-violet-50",
+          dot: "bg-violet-400",
+          items: [
+            "Google Gemini API",
+            "ImageKit",
+            "Git",
+            "GitHub",
+            "Postman",
+            "Render",
+            "Vercel",
+          ],
+        },
+      ];
+
       const prefersReducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)",
       ).matches;
@@ -2465,6 +2778,77 @@
         });
       }
 
+      // Crisp CSS-only mini UI previews for each project card
+      function getProjectPreviewHTML(id) {
+        switch (id) {
+          case "chat-app":
+            return `
+            <div class="w-full space-y-1.5 pt-2 pb-4">
+              <div class="flex items-center gap-1.5 text-[9px] text-emerald-300/90">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Socket.IO · Live Room
+              </div>
+              <div class="max-w-[78%] px-2.5 py-1 rounded-xl rounded-tl-sm bg-black/45 border border-white/10 text-[9px] text-zinc-200">Hey! Pushing the API update now</div>
+              <div class="ml-auto max-w-[72%] px-2.5 py-1 rounded-xl rounded-tr-sm bg-purple-500/40 border border-purple-300/30 text-[9px] text-white text-right">Seen ✓✓ · Looks clean!</div>
+            </div>`;
+          case "chat-ai":
+            return `
+            <div class="w-full space-y-1.5 pt-2 pb-4">
+              <div class="ml-auto max-w-[76%] px-2.5 py-1 rounded-xl bg-white/10 border border-white/10 text-[9px] text-zinc-200">Explain JWT rotation in Hindi</div>
+              <div class="px-2.5 py-1.5 rounded-xl bg-black/45 border border-cyan-400/25 text-[9px] text-cyan-100 leading-snug">
+                Har refresh pe naya token milta hai <span class="ai-cursor-bar"></span>
+              </div>
+            </div>`;
+          case "auth-api":
+            return `
+            <div class="w-full space-y-2 pt-2 pb-4">
+              <div class="flex items-center justify-between text-[9px] text-zinc-300">
+                <span>POST /api/auth/verify-otp</span>
+                <span class="text-emerald-300">200 OK</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-6 h-7 rounded-md bg-black/45 border border-purple-400/35 flex items-center justify-center text-[10px] font-mono text-purple-200">•</span>
+                <span class="w-6 h-7 rounded-md bg-black/45 border border-purple-400/35 flex items-center justify-center text-[10px] font-mono text-purple-200">•</span>
+                <span class="w-6 h-7 rounded-md bg-black/45 border border-purple-400/35 flex items-center justify-center text-[10px] font-mono text-purple-200">•</span>
+                <span class="w-6 h-7 rounded-md bg-black/45 border border-purple-400/35 flex items-center justify-center text-[10px] font-mono text-purple-200">•</span>
+                <span class="ml-auto px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/30 text-[8px] font-mono text-emerald-200">HttpOnly JWT</span>
+              </div>
+            </div>`;
+          case "notes-app":
+            return `
+            <div class="w-full space-y-1.5 pt-2 pb-4">
+              <div class="px-2 py-1 rounded-md bg-black/40 border border-white/10 text-[9px] text-zinc-400 flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-300/80"></span> Search notes...
+              </div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <div class="p-1.5 rounded-lg bg-black/40 border border-white/10 space-y-1">
+                  <div class="h-1.5 w-2/3 rounded bg-purple-300/60"></div>
+                  <div class="h-1 w-full rounded bg-white/15"></div>
+                </div>
+                <div class="p-1.5 rounded-lg bg-black/40 border border-white/10 space-y-1">
+                  <div class="h-1.5 w-1/2 rounded bg-cyan-300/60"></div>
+                  <div class="h-1 w-5/6 rounded bg-white/15"></div>
+                </div>
+              </div>
+            </div>`;
+          case "image-upload":
+            return `
+            <div class="w-full pt-2 pb-4 flex items-center gap-2">
+              <div class="w-12 h-11 rounded-lg bg-gradient-to-br from-emerald-400/40 via-cyan-400/30 to-purple-500/40 border border-white/20 shrink-0 flex items-center justify-center">
+                <span class="w-3 h-3 rounded-full bg-white/70"></span>
+              </div>
+              <div class="flex-1 space-y-1.5">
+                <div class="text-[9px] text-zinc-200 font-medium truncate">gallery_post.webp</div>
+                <div class="h-1.5 w-full rounded-full bg-black/45 overflow-hidden">
+                  <div class="h-full w-4/5 rounded-full bg-gradient-to-r from-emerald-400 to-cyan-300"></div>
+                </div>
+                <div class="text-[8px] text-zinc-400">Multer ≤ 10 MB · ImageKit</div>
+              </div>
+            </div>`;
+          default:
+            return "";
+        }
+      }
+
       // Render projects with stagger animation & keyboard support
       let activeFilter = "all";
       function renderProjects() {
@@ -2479,19 +2863,17 @@
             (p, idx) => `
         <article class="glass-card tilt-card card-enter rounded-3xl p-6 flex flex-col justify-between gap-5 group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/80" style="animation-delay:${idx * 70}ms" data-project-id="${p.id}" tabindex="0" role="button" aria-label="View details for ${p.title}">
           <div class="space-y-4">
-            <div class="relative rounded-2xl p-5 bg-gradient-to-br ${p.accent} border border-white/10 flex items-center justify-between overflow-hidden">
-              <div class="space-y-1">
+            <div class="relative rounded-2xl p-4 bg-gradient-to-br ${p.accent} border border-white/10 overflow-hidden min-h-[126px] flex flex-col justify-between">
+              <div class="flex items-center justify-between">
                 <div class="flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-rose-400/70"></span>
-                  <span class="w-2 h-2 rounded-full bg-amber-400/70"></span>
-                  <span class="w-2 h-2 rounded-full bg-emerald-400/70"></span>
+                  <span class="w-2 h-2 rounded-full bg-rose-400/75"></span>
+                  <span class="w-2 h-2 rounded-full bg-amber-400/75"></span>
+                  <span class="w-2 h-2 rounded-full bg-emerald-400/75"></span>
                 </div>
-                <span class="font-display font-bold text-4xl text-white/30 group-hover:text-white/60 transition block">${p.num}</span>
+                <span class="font-display font-bold text-xs tracking-widest text-white/55 group-hover:text-white/85 transition">${p.num}</span>
               </div>
-              <div class="w-12 h-12 rounded-2xl bg-black/35 border border-white/15 flex items-center justify-center text-white group-hover:scale-110 transition duration-300">
-                <i data-lucide="${p.icon}" class="w-6 h-6"></i>
-              </div>
-              <span class="absolute bottom-2.5 right-3 inline-flex items-center gap-1.5 text-[10px] font-semibold tracking-widest uppercase px-2.5 py-0.5 rounded-full bg-black/45 border border-white/10 text-purple-100">
+              ${getProjectPreviewHTML(p.id)}
+              <span class="absolute bottom-2.5 right-3 inline-flex items-center gap-1.5 text-[10px] font-semibold tracking-widest uppercase px-2.5 py-0.5 rounded-full bg-black/50 border border-white/10 text-purple-100">
                 ${p.liveUrl ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>' : ""}
                 ${p.deployed}
               </span>
@@ -2702,14 +3084,18 @@
         }
       }
 
-      function openProjectModal(p, triggerEl) {
-        lastProjectCardEl = triggerEl || null;
-        const modal = document.getElementById("project-modal");
-        document.getElementById("project-modal-content").innerHTML = `
+      let currentModalProjectId = null;
+
+      function buildProjectModalBody(p) {
+        const idx = PROJECTS.findIndex((x) => x.id === p.id);
+        const prevProj =
+          PROJECTS[(idx - 1 + PROJECTS.length) % PROJECTS.length];
+        const nextProj = PROJECTS[(idx + 1) % PROJECTS.length];
+        return `
         <div class="space-y-6">
           <div class="space-y-2 pr-8">
             <div class="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] uppercase text-purple-300">
-              <span>${p.num}</span><span>·</span><span>${p.category}</span>
+              <span>${p.num} / 0${PROJECTS.length}</span><span>·</span><span>${p.category}</span>
             </div>
             <h3 id="project-modal-title" class="font-display font-bold text-2xl sm:text-3xl text-white">${p.title}</h3>
           </div>
@@ -2735,9 +3121,55 @@
             ${p.liveUrl ? `<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-white text-sm font-semibold"><i data-lucide="external-link" class="w-4 h-4"></i>Open Live Demo</a>` : ""}
             <a href="${p.githubUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white text-sm font-medium transition"><i data-lucide="github" class="w-4 h-4"></i>View on GitHub</a>
           </div>
+          <div class="flex items-center justify-between gap-2 pt-3 border-t border-white/10 text-xs">
+            <button type="button" data-nav-project="${prevProj.id}" class="modal-proj-nav inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 hover:bg-purple-500/20 border border-white/10 text-zinc-200 hover:text-white transition">
+              <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+              <span class="hidden sm:inline">${prevProj.num} · Prev</span>
+              <span class="sm:hidden">Prev</span>
+            </button>
+            <span class="text-[10px] tracking-widest uppercase text-zinc-500">Use ← / → keys</span>
+            <button type="button" data-nav-project="${nextProj.id}" class="modal-proj-nav inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 hover:bg-purple-500/20 border border-white/10 text-zinc-200 hover:text-white transition">
+              <span class="hidden sm:inline">Next · ${nextProj.num}</span>
+              <span class="sm:hidden">Next</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
         </div>
       `;
+      }
+
+      function bindModalProjNav() {
+        document.querySelectorAll(".modal-proj-nav").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const next = PROJECTS.find((x) => x.id === btn.dataset.navProject);
+            if (next) switchProjectModal(next);
+          });
+        });
+      }
+
+      function switchProjectModal(p) {
+        currentModalProjectId = p.id;
+        const content = document.getElementById("project-modal-content");
+        content.innerHTML = buildProjectModalBody(p);
         if (window.lucide) lucide.createIcons();
+        bindModalProjNav();
+        if (hasGSAP() && !prefersReducedMotion) {
+          gsap.fromTo(
+            content,
+            { opacity: 0, x: 14 },
+            { opacity: 1, x: 0, duration: 0.28, ease: "power2.out" },
+          );
+        }
+      }
+
+      function openProjectModal(p, triggerEl) {
+        lastProjectCardEl = triggerEl || null;
+        currentModalProjectId = p.id;
+        const modal = document.getElementById("project-modal");
+        document.getElementById("project-modal-content").innerHTML =
+          buildProjectModalBody(p);
+        if (window.lucide) lucide.createIcons();
+        bindModalProjNav();
         openModalEl(
           modal,
           triggerEl,
@@ -2747,6 +3179,7 @@
       }
 
       function closeProjectModal() {
+        currentModalProjectId = null;
         closeModalEl(
           document.getElementById("project-modal"),
           lastProjectCardEl,
@@ -2781,6 +3214,44 @@
 
       function closeResumeModal() {
         closeModalEl(document.getElementById("resume-modal"));
+      }
+
+      function renderToolbox(activeGroup = "all") {
+        const grid = document.getElementById("toolbox-grid");
+        if (!grid) return;
+        grid.innerHTML = TOOLBOX_GROUPS.map((g) => {
+          const isDimmed = activeGroup !== "all" && activeGroup !== g.id;
+          return `
+          <div class="toolbox-card glass-card tilt-card rounded-3xl p-6 transition-all duration-300 ${isDimmed ? "dimmed" : ""}" data-toolbox-card="${g.id}">
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl border ${g.iconBg} flex items-center justify-center shrink-0">
+                  <i data-lucide="${g.icon}" class="w-5 h-5"></i>
+                </div>
+                <div class="min-w-0">
+                  <h3 class="font-display font-bold text-lg text-white leading-tight">${g.title}</h3>
+                  <p class="text-[11px] text-zinc-400 truncate">${g.subtitle}</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[10px] font-semibold ${g.accentText} shrink-0">${g.items.length}</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${g.items
+                .map(
+                  (item) => `
+                <span class="toolbox-pill inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/35 border ${g.pillStyle} text-xs font-medium cursor-default">
+                  <span class="w-1.5 h-1.5 rounded-full ${g.dot}"></span>
+                  ${item}
+                </span>
+              `,
+                )
+                .join("")}
+            </div>
+          </div>
+        `;
+        }).join("");
+        if (window.lucide) lucide.createIcons();
+        bindCardEffects(grid);
       }
 
       function renderMarquee(id, items, colorClass) {
@@ -2921,8 +3392,8 @@
 
         try {
           const isMobile = window.innerWidth < 768;
-          const PARTICLE_COUNT = isMobile ? 380 : 780;
-          const LINK_NODES = isMobile ? 54 : 88;
+          const PARTICLE_COUNT = isMobile ? 380 : 880;
+          const LINK_NODES = isMobile ? 50 : 84;
           const LINK_DIST = isMobile ? 0.94 : 0.9;
 
           const sampleTextPoints = (text, count) => {
@@ -2962,9 +3433,14 @@
                     x: (Math.random() - 0.5) * 3,
                     y: (Math.random() - 0.5) * 1.5,
                   };
-              out[i * 3] = pick.x + (Math.random() - 0.5) * 0.04;
-              out[i * 3 + 1] = pick.y + (Math.random() - 0.5) * 0.04;
-              out[i * 3 + 2] = (Math.random() - 0.5) * 0.3;
+              // 3D extruded two-layer depth so "HKS" has real thickness when orbited
+              const isBackLayer = i % 3 === 0;
+              const zDepth = isBackLayer
+                ? -0.26 - Math.random() * 0.14
+                : 0.14 + (Math.random() - 0.5) * 0.14;
+              out[i * 3] = pick.x + (Math.random() - 0.5) * 0.032;
+              out[i * 3 + 1] = pick.y + (Math.random() - 0.5) * 0.032;
+              out[i * 3 + 2] = zDepth;
             }
             return out;
           };
@@ -2982,10 +3458,13 @@
 
           const renderer = new THREE.WebGLRenderer({
             alpha: true,
-            antialias: true,
+            antialias: !isMobile,
+            powerPreference: "high-performance",
           });
           renderer.setSize(width, height);
-          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          renderer.setPixelRatio(
+            Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2),
+          );
           wrap.appendChild(renderer.domElement);
 
           const group = new THREE.Group();
@@ -3062,32 +3541,74 @@
           const points = new THREE.Points(pGeo, pMat);
           group.add(points);
 
-          // Subtle orbital energy halo rings framing the particle sculpture
+          // Deep parallax starfield layer for true 3D depth
+          const bgCount = isMobile ? 75 : 150;
+          const bgPos = new Float32Array(bgCount * 3);
+          for (let i = 0; i < bgCount; i++) {
+            const r = 3.2 + Math.random() * 2.6;
+            const th = Math.random() * Math.PI * 2;
+            const ph = Math.acos(2 * Math.random() - 1);
+            bgPos[i * 3] = r * Math.sin(ph) * Math.cos(th);
+            bgPos[i * 3 + 1] = r * Math.sin(ph) * Math.sin(th);
+            bgPos[i * 3 + 2] = r * Math.cos(ph) - 1.2;
+          }
+          const bgGeo = new THREE.BufferGeometry();
+          bgGeo.setAttribute("position", new THREE.BufferAttribute(bgPos, 3));
+          const bgStars = new THREE.Points(
+            bgGeo,
+            new THREE.PointsMaterial({
+              color: 0xe9d5ff,
+              size: 0.032,
+              transparent: true,
+              opacity: 0.42,
+            }),
+          );
+          scene.add(bgStars);
+
+          // Dual orbital energy halos with glowing satellite nodes
           const haloMat1 = new THREE.MeshBasicMaterial({
             color: 0xc481ff,
             transparent: true,
-            opacity: 0.18,
+            opacity: 0.22,
           });
           const halo1 = new THREE.Mesh(
-            new THREE.TorusGeometry(2.15, 0.008, 12, 120),
+            new THREE.TorusGeometry(2.15, 0.009, 12, 110),
             haloMat1,
           );
           halo1.rotation.x = Math.PI * 0.42;
           halo1.rotation.y = Math.PI * 0.12;
+          const sat1 = new THREE.Mesh(
+            new THREE.SphereGeometry(0.068, 12, 12),
+            new THREE.MeshBasicMaterial({ color: 0x22d3ee }),
+          );
+          sat1.position.x = 2.15;
+          halo1.add(sat1);
           group.add(halo1);
 
           const haloMat2 = new THREE.MeshBasicMaterial({
             color: 0x22d3ee,
             transparent: true,
-            opacity: 0.14,
+            opacity: 0.16,
           });
           const halo2 = new THREE.Mesh(
-            new THREE.TorusGeometry(2.38, 0.007, 12, 120),
+            new THREE.TorusGeometry(2.4, 0.007, 12, 110),
             haloMat2,
           );
           halo2.rotation.x = -Math.PI * 0.34;
           halo2.rotation.y = -Math.PI * 0.18;
+          const sat2 = new THREE.Mesh(
+            new THREE.SphereGeometry(0.055, 12, 12),
+            new THREE.MeshBasicMaterial({ color: 0xe9d5ff }),
+          );
+          sat2.position.y = 2.4;
+          halo2.add(sat2);
           group.add(halo2);
+
+          // Double-click canvas to smoothly reset orbit
+          wrap.addEventListener("dblclick", () => {
+            dragX = 0;
+            dragY = 0;
+          });
 
           // Node network connecting lines (visible as hero scrolls out)
           const maxEdges = LINK_NODES * 5;
@@ -3171,6 +3692,7 @@
 
           let inView = true;
           let rafId = null;
+          let frameCount = 0;
           const clock = new THREE.Clock();
 
           const renderFrame = () => {
@@ -3179,6 +3701,7 @@
               return;
             }
             rafId = requestAnimationFrame(renderFrame);
+            frameCount++;
             const t = clock.getElapsedTime();
 
             morph += (targetMorph - morph) * 0.085;
@@ -3218,7 +3741,7 @@
             }
             pGeo.attributes.position.needsUpdate = true;
 
-            if (easedMorph > 0.04) {
+            if (easedMorph > 0.04 && (!isMobile || frameCount % 2 === 0)) {
               let edgeCount = 0;
               const distSqMax = LINK_DIST * LINK_DIST;
               for (let i = 0; i < LINK_NODES && edgeCount < maxEdges; i++) {
@@ -3248,15 +3771,20 @@
               lineGeo.setDrawRange(0, edgeCount * 2);
               lineGeo.attributes.position.needsUpdate = true;
               lineMat.opacity = Math.min(0.48, easedMorph * 0.58);
-            } else {
+            } else if (easedMorph <= 0.04) {
               lineGeo.setDrawRange(0, 0);
               lineMat.opacity = 0;
             }
 
+            // Scroll-based violet -> cyan chromatic shift
+            haloMat1.color.copy(cViolet).lerp(cCyan, easedMorph * 0.72);
+            haloMat2.color.copy(cCyan).lerp(cViolet, easedMorph * 0.55);
             halo1.rotation.z = t * 0.22;
             halo2.rotation.z = -t * 0.16;
             haloMat1.opacity = 0.14 + easedMorph * 0.22;
             haloMat2.opacity = 0.1 + easedMorph * 0.2;
+            bgStars.rotation.y = t * 0.025 + easedMorph * 0.4;
+            bgStars.rotation.x = t * 0.012;
 
             const autoSpin = easedMorph * (t * 0.16);
             group.rotation.y +=
@@ -3585,8 +4113,46 @@
 
         initKineticHeroTitle();
         renderProjects();
+        renderToolbox("all");
         renderMarquee("marquee-row-1", STACK_ROW_1, "bg-purple-400");
         renderMarquee("marquee-row-2", STACK_ROW_2, "bg-cyan-400");
+
+        // Toolbox category filter buttons
+        document.querySelectorAll(".toolbox-tab").forEach((tab) => {
+          tab.addEventListener("click", () => {
+            const cat = tab.dataset.toolbox;
+            document.querySelectorAll(".toolbox-tab").forEach((t) => {
+              t.className =
+                "toolbox-tab px-3.5 py-1.5 rounded-full text-[11px] font-semibold tracking-wider uppercase text-zinc-300 hover:text-white";
+            });
+            tab.className =
+              "toolbox-tab px-3.5 py-1.5 rounded-full text-[11px] font-semibold tracking-wider uppercase bg-gradient-to-r from-violet-600 to-purple-500 text-white shadow-lg shadow-purple-900/40";
+            document.querySelectorAll("[data-toolbox-card]").forEach((card) => {
+              card.classList.toggle(
+                "dimmed",
+                cat !== "all" && card.dataset.toolboxCard !== cat,
+              );
+            });
+            if (hasGSAP() && !prefersReducedMotion) {
+              const target =
+                cat === "all"
+                  ? ".toolbox-card"
+                  : `[data-toolbox-card="${cat}"] .toolbox-pill`;
+              gsap.fromTo(
+                target,
+                { y: 8, scale: 0.96 },
+                {
+                  y: 0,
+                  scale: 1,
+                  duration: 0.34,
+                  stagger: 0.02,
+                  ease: "back.out(1.4)",
+                  clearProps: "transform",
+                },
+              );
+            }
+          });
+        });
         initThreeHero();
         initAtmosphereFX();
         bindCardEffects(document);
@@ -3653,6 +4219,215 @@
           });
         });
 
+        // Quick Command Palette (Ctrl+K / Cmd+K)
+        const cmdModal = document.getElementById("cmd-modal");
+        const cmdInput = document.getElementById("cmd-input");
+        const cmdList = document.getElementById("cmd-list");
+        let cmdIdx = 0;
+        let cmdFiltered = [];
+
+        const CMD_ITEMS = [
+          {
+            group: "Sections",
+            label: "About Me",
+            icon: "user",
+            run: () =>
+              document
+                .getElementById("about")
+                .scrollIntoView({ behavior: "smooth" }),
+          },
+          {
+            group: "Sections",
+            label: "What I Do",
+            icon: "layout",
+            run: () =>
+              document
+                .getElementById("services")
+                .scrollIntoView({ behavior: "smooth" }),
+          },
+          {
+            group: "Sections",
+            label: "Education & Roadmap",
+            icon: "graduation-cap",
+            run: () =>
+              document
+                .getElementById("education")
+                .scrollIntoView({ behavior: "smooth" }),
+          },
+          {
+            group: "Sections",
+            label: "My Work (Projects)",
+            icon: "folder-git-2",
+            run: () =>
+              document
+                .getElementById("work")
+                .scrollIntoView({ behavior: "smooth" }),
+          },
+          {
+            group: "Sections",
+            label: "Tech Stack",
+            icon: "cpu",
+            run: () =>
+              document
+                .getElementById("stack")
+                .scrollIntoView({ behavior: "smooth" }),
+          },
+          {
+            group: "Sections",
+            label: "Contact",
+            icon: "mail",
+            run: () =>
+              document
+                .getElementById("contact")
+                .scrollIntoView({ behavior: "smooth" }),
+          },
+          ...PROJECTS.map((p) => ({
+            group: "Projects",
+            label: `${p.num} · ${p.title}`,
+            icon: p.icon,
+            run: () =>
+              openProjectModal(
+                p,
+                document.querySelector(`article[data-project-id="${p.id}"]`),
+              ),
+          })),
+          {
+            group: "Actions",
+            label: "View / Download Resume",
+            icon: "file-text",
+            run: () => openResumeModal(),
+          },
+          {
+            group: "Actions",
+            label: "Copy Email Address",
+            icon: "copy",
+            run: () => copyText("harshitkumarsharma52@gmail.com", "Email"),
+          },
+          {
+            group: "Actions",
+            label: "Copy Phone Number",
+            icon: "phone",
+            run: () => copyText("+91 9557721478", "Phone number"),
+          },
+          {
+            group: "Actions",
+            label: "Ask AI Assistant",
+            icon: "sparkles",
+            run: () => {
+              aiDrawer.classList.add("open");
+              setTimeout(
+                () => document.getElementById("ai-input").focus(),
+                200,
+              );
+            },
+          },
+          {
+            group: "Links",
+            label: "Open GitHub Profile",
+            icon: "github",
+            run: () =>
+              window.open(
+                "https://github.com/harshitkumarsharma52-sketch",
+                "_blank",
+                "noopener,noreferrer",
+              ),
+          },
+          {
+            group: "Links",
+            label: "Open LinkedIn Profile",
+            icon: "linkedin",
+            run: () =>
+              window.open(
+                "https://www.linkedin.com/in/harshit-kumar-sharma-10874b3aa",
+                "_blank",
+                "noopener,noreferrer",
+              ),
+          },
+        ];
+
+        function renderCmdList() {
+          const q = cmdInput.value.trim().toLowerCase();
+          cmdFiltered = q
+            ? CMD_ITEMS.filter(
+                (it) =>
+                  it.label.toLowerCase().includes(q) ||
+                  it.group.toLowerCase().includes(q),
+              )
+            : CMD_ITEMS;
+          if (cmdIdx >= cmdFiltered.length) cmdIdx = 0;
+
+          if (!cmdFiltered.length) {
+            cmdList.innerHTML =
+              '<div class="px-4 py-6 text-center text-xs text-zinc-500">No matching commands.</div>';
+            return;
+          }
+          cmdList.innerHTML = cmdFiltered
+            .map(
+              (it, i) => `
+          <button type="button" data-cmd-idx="${i}" class="cmd-item ${i === cmdIdx ? "selected" : ""} w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl border border-transparent text-left text-xs text-zinc-200 hover:bg-purple-500/20 hover:text-white transition">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <i data-lucide="${it.icon}" class="w-3.5 h-3.5 text-purple-300 shrink-0"></i>
+              <span class="truncate">${it.label}</span>
+            </span>
+            <span class="text-[10px] uppercase tracking-widest text-zinc-500 shrink-0">${it.group}</span>
+          </button>
+        `,
+            )
+            .join("");
+          if (window.lucide) lucide.createIcons();
+          cmdList.querySelectorAll(".cmd-item").forEach((btn) => {
+            btn.addEventListener("click", () =>
+              runCmd(parseInt(btn.dataset.cmdIdx, 10)),
+            );
+          });
+        }
+
+        function runCmd(idx) {
+          const item = cmdFiltered[idx];
+          closeModalEl(cmdModal);
+          if (item) setTimeout(() => item.run(), 40);
+        }
+
+        function openCmdPalette(triggerEl) {
+          cmdInput.value = "";
+          cmdIdx = 0;
+          renderCmdList();
+          openModalEl(cmdModal, triggerEl, cmdInput);
+        }
+
+        const openCmdBtn = document.getElementById("open-cmd-btn");
+        if (openCmdBtn)
+          openCmdBtn.addEventListener("click", (e) =>
+            openCmdPalette(e.currentTarget),
+          );
+        cmdModal.addEventListener("click", (e) => {
+          if (e.target.id === "cmd-modal") closeModalEl(cmdModal);
+        });
+        cmdInput.addEventListener("input", () => {
+          cmdIdx = 0;
+          renderCmdList();
+        });
+        cmdInput.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowDown") {
+            e.preventDefault();
+            cmdIdx = (cmdIdx + 1) % Math.max(1, cmdFiltered.length);
+            renderCmdList();
+            const sel = cmdList.querySelector(".cmd-item.selected");
+            if (sel) sel.scrollIntoView({ block: "nearest" });
+          } else if (e.key === "ArrowUp") {
+            e.preventDefault();
+            cmdIdx =
+              (cmdIdx - 1 + Math.max(1, cmdFiltered.length)) %
+              Math.max(1, cmdFiltered.length);
+            renderCmdList();
+            const sel = cmdList.querySelector(".cmd-item.selected");
+            if (sel) sel.scrollIntoView({ block: "nearest" });
+          } else if (e.key === "Enter" && cmdFiltered.length) {
+            e.preventDefault();
+            runCmd(cmdIdx);
+          }
+        });
+
         // Modals
         document
           .getElementById("close-project-modal")
@@ -3681,6 +4456,17 @@
           });
 
         document.addEventListener("keydown", (e) => {
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+            e.preventDefault();
+            if (cmdModal.classList.contains("open")) {
+              closeModalEl(cmdModal);
+            } else {
+              const other = getOpenModal();
+              if (other) closeModalEl(other);
+              openCmdPalette(document.activeElement);
+            }
+            return;
+          }
           trapModalFocus(e);
           if (e.key === "Escape") {
             const openModal = getOpenModal();
@@ -3689,9 +4475,30 @@
                 openModal,
                 openModal.id === "project-modal" ? lastProjectCardEl : null,
               );
-              if (openModal.id === "project-modal") lastProjectCardEl = null;
+              if (openModal.id === "project-modal") {
+                lastProjectCardEl = null;
+                currentModalProjectId = null;
+              }
             } else {
               document.getElementById("ai-drawer").classList.remove("open");
+            }
+          }
+          if (
+            currentModalProjectId &&
+            document.getElementById("project-modal").classList.contains("open")
+          ) {
+            if (e.key === "ArrowRight") {
+              const idx = PROJECTS.findIndex(
+                (x) => x.id === currentModalProjectId,
+              );
+              switchProjectModal(PROJECTS[(idx + 1) % PROJECTS.length]);
+            } else if (e.key === "ArrowLeft") {
+              const idx = PROJECTS.findIndex(
+                (x) => x.id === currentModalProjectId,
+              );
+              switchProjectModal(
+                PROJECTS[(idx - 1 + PROJECTS.length) % PROJECTS.length],
+              );
             }
           }
         });
